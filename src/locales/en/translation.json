@@ -456,6 +456,35 @@
                     "revokeAllMessage": "Are you sure you want to revoke trust for all devices?",
                     "revokeAllDescription": "All trusted devices will need to complete two-factor authentication again on their next login."
                 }
+            },
+            "sessions": {
+                "title": "Active sessions",
+                "subtitle": "Review signed-in devices and sign out of others.",
+                "sessionCount": "{{count}} sessions",
+                "signOutAll": "Sign out all other sessions",
+                "signOut": "Sign out",
+                "currentDevice": "This device",
+                "active": "Active",
+                "device": "Device",
+                "lastActive": "Last active",
+                "ipAddress": "IP address",
+                "createdAt": "Created",
+                "action": "Action",
+                "copyIp": "Copy IP address",
+                "unknownDevice": "Unknown device",
+                "empty": "No active sessions found.",
+                "securityHint": "If you don't recognize a session, sign it out and change your password immediately.",
+                "signOutSuccess": "Session signed out successfully.",
+                "signOutOthersSuccess": "All other sessions have been signed out successfully.",
+                "signOutError": "Failed to sign out the session.",
+                "signOutOthersError": "Failed to sign out other sessions.",
+                "confirmSignOutTitle": "Sign out session?",
+                "confirmSignOutMessage": "Are you sure you want to sign out this session?",
+                "confirmSignOutOthersTitle": "Sign out all other sessions?",
+                "confirmSignOutOthersMessage": "All other active sessions will be signed out. Your current session will remain active.",
+                "paginationLabel": "Rows per page",
+                "copySuccess": "IP address copied successfully.",
+                "copyError": "Failed to copy IP address."
             }
         }
     },
