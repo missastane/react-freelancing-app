@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 
 export const createTwoFactorLoginSchema = (t, method) =>
@@ -17,4 +16,13 @@ export const createTwoFactorLoginSchema = (t, method) =>
                         : "validation.recoveryCodeInvalid"
                 )
             ),
+
+        trust_device: z.boolean().default(false),
+
+        device_name: z
+            .string()
+            .trim()
+            .max(100, t("validation.deviceNameMax"))
+            .nullable()
+            .optional(),
     });

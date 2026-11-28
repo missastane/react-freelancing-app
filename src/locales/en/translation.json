@@ -49,7 +49,8 @@
         "range": "Must be between {{min}} and {{max}}",
         "twoFactorCodeRequired": "Verification code is required.",
         "authenticatorCodeInvalid": "The authenticator code must contain exactly 6 digits.",
-        "recoveryCodeInvalid": "The recovery code must be exactly 10 hexadecimal characters."
+        "recoveryCodeInvalid": "The recovery code must be exactly 10 hexadecimal characters.",
+        "deviceNameMax": "Device name must not exceed 100 characters."
     },
     "auth": {
         "layout": {
@@ -123,7 +124,10 @@
                 "verify": "Verify and Sign In",
                 "verifying": "Verifying...",
                 "backToLogin": "Back to Login",
-                "generalError": "Verification failed. Please try again."
+                "generalError": "Verification failed. Please try again.",
+                "trustDevice": "Trust this device for 14 days",
+                "deviceName": "Device name",
+                "deviceNamePlaceholder": "e.g. My Personal Laptop"
             },
             "unexpectedResponse": "An unexpected response was received from the server. Please try again."
         },
@@ -416,6 +420,42 @@
                 "resetTitle": "Password reset",
                 "resetDescription": "If you forget your password, you can reset it from the login page.",
                 "available": "Available"
+            },
+            "trustedDevices": {
+                "title": "Trusted devices",
+                "subtitle": "Devices you chose to trust. These devices can skip two-factor verification for 14 days.",
+                "loadError": "Failed to load trusted devices.",
+                "empty": "No trusted devices yet.",
+                "unknownDevice": "Unknown device",
+                "added": "Added",
+                "lastUsed": "Last used",
+                "ipAddress": "IP address",
+                "expiresAt": "Expires at",
+                "hint": "Removing a trusted device will require two-factor verification again the next time you sign in from it.",
+                "validation": {
+                    "deviceNameMax": "Device name must not exceed 100 characters."
+                },
+                "fields": {
+                    "deviceName": "Device name"
+                },
+                "update": {
+                    "title": "Rename trusted device",
+                    "subtitle": "Change the name used to identify this trusted device.",
+                    "updating": "Saving...",
+                    "error": "Failed to update trusted device."
+                },
+                "actions": {
+                    "revoke": "Revoke trust",
+                    "revokeAll": "Revoke all trusted devices"
+                },
+                "confirm": {
+                    "revokeTitle": "Revoke trusted device",
+                    "revokeMessage": "Are you sure you want to revoke trust for {{name}}?",
+                    "revokeDescription": "This device will no longer be able to bypass two-factor authentication during login.",
+                    "revokeAllTitle": "Revoke all trusted devices",
+                    "revokeAllMessage": "Are you sure you want to revoke trust for all devices?",
+                    "revokeAllDescription": "All trusted devices will need to complete two-factor authentication again on their next login."
+                }
             }
         }
     },

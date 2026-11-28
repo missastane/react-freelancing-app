@@ -23,7 +23,7 @@ import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
 
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import AuthLayout from "./AuthLayout";
@@ -72,14 +72,20 @@ export default function LoginPage() {
         register: registerTwoFactor,
         handleSubmit: handleTwoFactorSubmit,
         reset: resetTwoFactorForm,
+        watch: watchTwoFactor,
+        control: twoFactorControl,
         formState: { errors: twoFactorErrors },
     } = useForm({
         resolver: zodResolver(twoFactorSchema),
         mode: "onChange",
         defaultValues: {
             code: "",
+            trust_device: false,
+            device_name: "",
         },
     });
+
+    const trustDevice = watchTwoFactor("trust_device");
 
     const {
         isAuthenticated,
@@ -135,26 +141,30 @@ export default function LoginPage() {
     };
 
     const onVerifyTwoFactor = (values) => {
-        verifyMutation.mutate(
-            {
-                challenge_token: challengeToken,
-                code: values.code.trim(),
+        const payload = {
+            challenge_token: challengeToken,
+            code: values.code.trim(),
+            trust_device: values.trust_device,
+        };
+
+        if (values.trust_device && values.device_name?.trim()) {
+            payload.device_name = values.device_name.trim();
+        }
+
+        verifyMutation.mutate(payload, {
+            onSuccess: (response) => {
+                const accessToken = response?.data?.access_token;
+
+                if (!accessToken) {
+                    setLoginFlowError(
+                        t("auth.login.unexpectedResponse")
+                    );
+                    return;
+                }
+
+                startAuth(accessToken);
             },
-            {
-                onSuccess: (response) => {
-                    const accessToken = response?.data?.access_token;
-
-                    if (!accessToken) {
-                        setLoginFlowError(
-                            t("auth.login.unexpectedResponse")
-                        );
-                        return;
-                    }
-
-                    startAuth(accessToken);
-                },
-            }
-        );
+        });
     };
 
     const handleVerificationMethodChange = (method) => {
@@ -415,6 +425,42 @@ export default function LoginPage() {
                                         : 10,
                             }}
                         />
+
+                        <Controller
+                            name="trust_device"
+                            control={twoFactorControl}
+                            render={({ field }) => (
+                                <FormControlLabel
+                                    control={
+                                        <Checkbox
+                                            checked={Boolean(field.value)}
+                                            onChange={(event) =>
+                                                field.onChange(event.target.checked)
+                                            }
+                                            size="small"
+                                        />
+                                    }
+                                    label={
+                                        <Typography variant="body2">
+                                            {t("auth.login.twoFactor.trustDevice")}
+                                        </Typography>
+                                    }
+                                />
+                            )}
+                        />
+
+                        {trustDevice && (
+                            <TextField
+                                {...registerTwoFactor("device_name")}
+                                label={t("auth.login.twoFactor.deviceName")}
+                                placeholder={t("auth.login.twoFactor.deviceNamePlaceholder")}
+                                error={!!twoFactorErrors.device_name}
+                                helperText={twoFactorErrors.device_name?.message}
+                                inputProps={{
+                                    maxLength: 100,
+                                }}
+                            />
+                        )}
 
                         {(verifyMutation.isError || loginFlowError) && (
                             <Alert severity="error">

@@ -1,85 +1,273 @@
+
 import * as React from "react";
-import SecurityHintBox from "../shared/SecurityHintBox"
-import SecurityRow from "../shared/SecurityRow"
-import SecuritySectionCard from "../shared/SecuritySectionCard"
+import { useTranslation } from "react-i18next";
 import {
     Box,
-    Button,
-    Chip,
+    CircularProgress,
     Divider,
+    IconButton,
     Stack,
-    Switch,
     Typography,
+    Tooltip,
+    Button
 } from "@mui/material";
 import DevicesIcon from "@mui/icons-material/Devices";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteSweepOutlinedIcon from "@mui/icons-material/DeleteSweepOutlined";
+
+import SecurityHintBox from "../shared/SecurityHintBox";
+import SecuritySectionCard from "../shared/SecuritySectionCard";
+import { useTrustedDevices } from "../../../../hooks/auth/useTrustedDevices";
+import UpdateTrustedDeviceDialog from "./UpdateTrustedDeviceDialog";
+import { useRevokeTrustedDevice } from "../../../../hooks/auth/useRevokeTrustedDevice";
+import { useRevokeAllTrustedDevices } from "../../../../hooks/auth/useRevokeAllTrustedDevices";
+import { useConfirmDialog } from "../../../../hooks/useConfirmDialog";
+import { useNotification } from "../../../../hooks/useNotification";
+
+const formatDate = (value, locale) => {
+    if (!value) return "—";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "—";
+
+    return date.toLocaleString(locale);
+};
 
 const TrustedDevicesSection = () => {
-    const [prefs, setPrefs] = React.useState({
-        loginAlertsEmail: true,
-        loginAlertsInApp: true,
-        rememberDevice30d: true,
+    const { t, i18n } = useTranslation();
+
+    const [selectedDevice, setSelectedDevice] = React.useState(null);
+    const [isUpdateDialogOpen, setIsUpdateDialogOpen] = React.useState(false);
+
+    const { confirm } = useConfirmDialog();
+    const { showNotification } = useNotification();
+
+    const revokeDeviceMutation = useRevokeTrustedDevice();
+    const revokeAllDevicesMutation = useRevokeAllTrustedDevices();
+
+    const {
+        data: devicesResponse,
+        isLoading,
+        isError,
+    } = useTrustedDevices({
+        page: 1,
+        perPage: 10,
     });
-    const [trusted, setTrusted] = React.useState([
-        { id: "td_1", name: "Chrome on Windows", added: "2026-02-10", lastUsed: "Today" },
-        { id: "td_2", name: "Safari on iPhone", added: "2026-02-12", lastUsed: "Yesterday" },
-    ]);
-    
+
+    const trustedDevices = devicesResponse?.data ?? [];
+    const locale = i18n.resolvedLanguage || i18n.language;
+
+    const handleEdit = (device) => {
+        setSelectedDevice(device);
+        setIsUpdateDialogOpen(true);
+    };
+
+    const handleCloseUpdateDialog = () => {
+        setIsUpdateDialogOpen(false);
+        setSelectedDevice(null);
+    };
+
+    const handleRevokeDevice = async (device) => {
+        const deviceName =
+            device.device_name ||
+            device.user_agent ||
+            t("settings.security.trustedDevices.unknownDevice");
+
+        const confirmed = await confirm({
+            title: t("settings.security.trustedDevices.confirm.revokeTitle"),
+            message: t(
+                "settings.security.trustedDevices.confirm.revokeMessage",
+                { name: deviceName }
+            ),
+            description: t(
+                "settings.security.trustedDevices.confirm.revokeDescription"
+            ),
+            confirmText: t(
+                "settings.security.trustedDevices.actions.revoke"
+            ),
+            cancelText: t("common.cancel"),
+            confirmColor: "error",
+            icon: <DeleteOutlineIcon />,
+        });
+
+        if (!confirmed) return;
+
+        try {
+            const response = await revokeDeviceMutation.mutateAsync(device.id);
+
+            showNotification(response.message, "success");
+        } catch (error) {
+            showNotification(
+                error?.response?.data?.message || t("common.generalError"),
+                "error"
+            );
+        }
+    };
+
+    const handleRevokeAllDevices = async () => {
+        const confirmed = await confirm({
+            title: t(
+                "settings.security.trustedDevices.confirm.revokeAllTitle"
+            ),
+            message: t(
+                "settings.security.trustedDevices.confirm.revokeAllMessage"
+            ),
+            description: t(
+                "settings.security.trustedDevices.confirm.revokeAllDescription"
+            ),
+            confirmText: t(
+                "settings.security.trustedDevices.actions.revokeAll"
+            ),
+            cancelText: t("common.cancel"),
+            confirmColor: "error",
+            icon: <DeleteSweepOutlinedIcon />,
+        });
+
+        if (!confirmed) return;
+
+        try {
+            const response = await revokeAllDevicesMutation.mutateAsync();
+
+            showNotification(response.message, "success");
+        } catch (error) {
+            showNotification(
+                error?.response?.data?.message || t("common.generalError"),
+                "error"
+            );
+        }
+    };
+
     return (
         <SecuritySectionCard
-            title="Trusted devices"
-            subtitle="Devices you chose to trust (skip frequent verification)."
+            title={t("settings.security.trustedDevices.title")}
+            subtitle={t("settings.security.trustedDevices.subtitle")}
             icon={<DevicesIcon fontSize="small" />}
-            right={
-                <Switch
-                    checked={prefs.rememberDevice30d}
-                    onChange={(e) => setPrefs((s) => ({ ...s, rememberDevice30d: e.target.checked }))}
-                />
-            }
         >
-            <Stack spacing={1}>
-                <SecurityRow
-                    title="Remember devices for 30 days"
-                    desc="Reduce 2FA prompts on trusted devices."
-                    action={<Chip size="small" label={prefs.rememberDevice30d ? "On" : "Off"} />}
-                />
-
-                <Divider />
-
-                {trusted.length === 0 ? (
-                    <Typography color="text.secondary">No trusted devices yet.</Typography>
+            <Stack spacing={2}>
+                {isLoading ? (
+                    <Box sx={{ display: "flex", justifyContent: "center", py: 3 }}>
+                        <CircularProgress size={28} />
+                    </Box>
+                ) : isError ? (
+                    <Typography color="error" variant="body2">
+                        {t("settings.security.trustedDevices.loadError")}
+                    </Typography>
+                ) : trustedDevices.length === 0 ? (
+                    <Typography color="text.secondary" variant="body2">
+                        {t("settings.security.trustedDevices.empty")}
+                    </Typography>
                 ) : (
-                    <Stack spacing={1}>
-                        {trusted.map((t, idx) => (
-                            <React.Fragment key={t.id}>
+                    <Stack spacing={1.5}>
+                        {trustedDevices.map((device, index) => (
+                            <React.Fragment key={device.id}>
                                 <Stack
-                                    direction={{ xs: "column", sm: "row" }}
-                                    spacing={1.5}
-                                    sx={{ alignItems: { sm: "center" }, justifyContent: "space-between", py: 0.75 }}
+                                    direction="row"
+                                    alignItems="flex-start"
+                                    justifyContent="space-between"
+                                    spacing={2}
                                 >
-                                    <Box>
-                                        <Typography sx={{ fontWeight: 700 }}>{t.name}</Typography>
-                                        <Typography variant="body2" color="text.secondary">
-                                            Added: {t.added} · Last used: {t.lastUsed}
+                                    <Stack spacing={0.75} flex={1} minWidth={0}>
+                                        <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>
+                                            {device.device_name ||
+                                                device.user_agent ||
+                                                t("settings.security.trustedDevices.unknownDevice")}
                                         </Typography>
-                                    </Box>
-                                    <Button variant="outlined" color="error" onClick={() => removeTrusted(t.id)}>
-                                        Remove
-                                    </Button>
+
+                                        <Typography variant="body2" color="text.secondary">
+                                            {t("settings.security.trustedDevices.added")}:{" "}
+                                            {formatDate(device.created_at, locale)}
+                                        </Typography>
+
+                                        <Typography variant="body2" color="text.secondary">
+                                            {t("settings.security.trustedDevices.lastUsed")}:{" "}
+                                            {formatDate(device.last_used_at, locale)}
+                                        </Typography>
+
+                                        <Typography variant="body2" color="text.secondary">
+                                            {t("settings.security.trustedDevices.ipAddress")}:{" "}
+                                            {device.ip_address || "—"}
+                                        </Typography>
+
+                                        <Typography variant="body2" color="text.secondary">
+                                            {t("settings.security.trustedDevices.expiresAt")}:{" "}
+                                            {formatDate(device.expires_at, locale)}
+                                        </Typography>
+                                    </Stack>
+
+                                    <Tooltip title={t("common.edit")}>
+                                        <IconButton
+                                            size="small"
+                                            color="primary"
+                                            onClick={() => handleEdit(device)}
+                                            aria-label={t("common.edit")}
+                                        >
+                                            <EditOutlinedIcon fontSize="small" />
+                                        </IconButton>
+                                    </Tooltip>
+                                    <Tooltip
+                                        title={t("settings.security.trustedDevices.actions.revoke")}
+                                    >
+                                        <span>
+                                            <IconButton
+                                                size="small"
+                                                color="error"
+                                                onClick={() => handleRevokeDevice(device)}
+                                                disabled={
+                                                    revokeDeviceMutation.isPending ||
+                                                    revokeAllDevicesMutation.isPending
+                                                }
+                                                aria-label={t(
+                                                    "settings.security.trustedDevices.actions.revoke"
+                                                )}
+                                            >
+                                                <DeleteOutlineIcon fontSize="small" />
+                                            </IconButton>
+                                        </span>
+                                    </Tooltip>
                                 </Stack>
-                                {idx !== trusted.length - 1 ? <Divider /> : null}
+
+                                {index !== trustedDevices.length - 1 && <Divider />}
                             </React.Fragment>
                         ))}
                     </Stack>
                 )}
 
+                {trustedDevices.length > 0 && !isLoading && !isError && (
+                    <Box display="flex" justifyContent="flex-end">
+                        <Button
+                            color="error"
+                            variant="outlined"
+                            size="small"
+                            startIcon={<DeleteSweepOutlinedIcon />}
+                            onClick={handleRevokeAllDevices}
+                            disabled={
+                                revokeDeviceMutation.isPending ||
+                                revokeAllDevicesMutation.isPending
+                            }
+                        >
+                            {t(
+                                "settings.security.trustedDevices.actions.revokeAll"
+                            )}
+                        </Button>
+                    </Box>
+                )}
+
                 <SecurityHintBox>
                     <Typography variant="body2" color="text.secondary">
-                        Removing a trusted device may require 2FA again the next time you sign in from it.
+                        {t("settings.security.trustedDevices.hint")}
                     </Typography>
                 </SecurityHintBox>
             </Stack>
-        </SecuritySectionCard>
-    )
-}
 
-export default TrustedDevicesSection
+            <UpdateTrustedDeviceDialog
+                open={isUpdateDialogOpen}
+                device={selectedDevice}
+                onClose={handleCloseUpdateDialog}
+            />
+        </SecuritySectionCard>
+    );
+};
+
+export default TrustedDevicesSection;
