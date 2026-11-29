@@ -61,7 +61,6 @@ const ActiveSessionsSection = () => {
     const revokeOthersMutation = useRevokeOtherAuthSessions();
 
     const sessions = sessionsResponse?.data ?? [];
-    console.log(sessionsResponse)
     const total = sessionsResponse?.meta?.total ?? 0;
 
     const formatDate = (date) => {
