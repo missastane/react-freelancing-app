@@ -21,6 +21,7 @@ export default function TwoFactorSetupDialog({
     onClose,
     step,
     secret,
+    qrCode,
     otp,
     recoveryCodes = [],
     onOtpChange,
@@ -154,9 +155,23 @@ export default function TwoFactorSetupDialog({
                                 placeItems: "center",
                             }}
                         >
-                            <Typography color="text.secondary">
-                                {t("settings.security.two_factor.setup.qrPlaceholder")}
-                            </Typography>
+                            {qrCode ? (
+                                <Box
+                                    component="img"
+                                    src={qrCode}
+                                    alt={t("settings.security.two_factor.setup.qrCodeAlt")}
+                                    sx={{
+                                        width: 200,
+                                        height: 200,
+                                        objectFit: "contain",
+                                        borderRadius: 1,
+                                        bgcolor: "#fff",
+                                        p: 1,
+                                    }}
+                                />
+                            ) : (
+                                <CircularProgress size={28} />
+                            )}
                         </Box>
 
                         <SecurityHintBox>

@@ -408,7 +408,9 @@
                     "verificationCode": "Verification code",
                     "codeHint": "The code refreshes every 30 seconds. Make sure you enter the current code.",
                     "recoveryInstructions": "Two-factor authentication is now enabled. Save these recovery codes somewhere safe. You can use each code once if you lose access to your authenticator app.",
-                    "recoveryWarning": "These codes will only be shown once. Store them securely before closing this dialog."
+                    "recoveryWarning": "These codes will only be shown once. Store them securely before closing this dialog.",
+                    "qrCodeAlt": "Two-factor authentication QR code",
+                    "qrError": "Failed to generate the QR code. Please try again."
                 }
             },
             "password": {
@@ -485,6 +487,17 @@
                 "paginationLabel": "Rows per page",
                 "copySuccess": "IP address copied successfully.",
                 "copyError": "Failed to copy IP address."
+            },
+            "loginAlerts": {
+                "title": "Login alerts",
+                "subtitle": "Get notified when a new device signs in.",
+                "emailTitle": "Email alerts",
+                "emailDescription": "We’ll email you about new device logins.",
+                "inAppTitle": "In-app alerts",
+                "inAppDescription": "Show login alerts inside the platform.",
+                "loadError": "Failed to load login alert preferences.",
+                "updateSuccess": "Login alert preferences updated successfully.",
+                "updateError": "Failed to update login alert preferences."
             }
         }
     },

@@ -24,6 +24,7 @@ import SecurityRow from "../shared/SecurityRow";
 import SecuritySectionCard from "../shared/SecuritySectionCard";
 import TwoFactorSetupDialog from "./TwoFactorSetupDialog";
 import DisableTwoFactorDialog from "./DisableTwoFactorDialog";
+import QRCode from "qrcode";
 
 const TwoFactorSection = () => {
   const { t } = useTranslation();
@@ -41,6 +42,7 @@ const TwoFactorSection = () => {
   const [disablePassword, setDisablePassword] = React.useState("");
   const [disableCode, setDisableCode] = React.useState("");
   const [disableError, setDisableError] = React.useState("");
+  const [qrCode, setQrCode] = React.useState("");
 
   const { showNotification } = useNotification();
   const startSetupMutation = useStartTwoFactorSetup();
@@ -57,12 +59,29 @@ const TwoFactorSection = () => {
     setSecret("");
     setOtp("");
     setRecoveryCodes([]);
+    setQrCode("");
     setSetupError("");
 
     startSetupMutation.mutate(undefined, {
-      onSuccess: (response) => {
-        setSecret(response.data.secret);
-        setSetupOpen(true);
+      onSuccess: async (response) => {
+        const { secret, otpauth_url } = response.data;
+
+        setSecret(secret);
+
+        try {
+          const qrDataUrl = await QRCode.toDataURL(otpauth_url, {
+            width: 220,
+            margin: 2,
+            errorCorrectionLevel: "M",
+          });
+
+          setQrCode(qrDataUrl);
+          setSetupOpen(true);
+        } catch {
+          setSetupError(
+            t("settings.security.two_factor.setup.qrError")
+          );
+        }
       },
       onError: (error) => {
         setSetupError(
@@ -82,6 +101,7 @@ const TwoFactorSection = () => {
     setOtp("");
     setRecoveryCodes([]);
     setSetupError("");
+    setQrCode("");
 
     startSetupMutation.reset();
     confirmSetupMutation.reset();
@@ -273,6 +293,7 @@ const TwoFactorSection = () => {
         onClose={close2FASetup}
         step={step}
         secret={secret}
+        qrCode={qrCode}
         otp={otp}
         recoveryCodes={recoveryCodes}
         onOtpChange={setOtp}
