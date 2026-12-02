@@ -1,3 +1,4 @@
+
 export const notificationCategoryDetails = {
   messages: {
     title: "settings.notifications.categories.messages.title",
@@ -31,9 +32,9 @@ export const notificationCategoryDetails = {
     title: "settings.notifications.categories.proposalStatus.title",
     desc: "settings.notifications.categories.proposalStatus.desc",
   },
-  new_proposals: {
-    title: "settings.notifications.categories.newProposals.title",
-    desc: "settings.notifications.categories.newProposals.desc",
+  proposals: {
+    title: "settings.notifications.categories.proposals.title",
+    desc: "settings.notifications.categories.proposals.desc",
   },
   project_activity: {
     title: "settings.notifications.categories.projectActivity.title",

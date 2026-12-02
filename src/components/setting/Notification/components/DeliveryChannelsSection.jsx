@@ -17,18 +17,28 @@ export default function DeliveryChannelsSection({
   const channelItems = [
     {
       key: "inApp",
+      field: "in_app_enabled",
       title: t("settings.notifications.channels.inApp.title"),
       desc: t("settings.notifications.channels.inApp.desc"),
       disabled: false,
     },
     {
       key: "email",
+      field: "email_enabled",
       title: t("settings.notifications.channels.email.title"),
       desc: t("settings.notifications.channels.email.desc"),
       disabled: false,
     },
     {
+      key: "sms",
+      field: "sms_enabled",
+      title: t("settings.notifications.channels.sms.title"),
+      desc: t("settings.notifications.channels.sms.desc"),
+      disabled: false,
+    },
+    {
       key: "push",
+      field: null,
       title: t("settings.notifications.channels.push.title"),
       desc: t("settings.notifications.channels.push.desc"),
       disabled: true,
@@ -51,14 +61,11 @@ export default function DeliveryChannelsSection({
                 <Toggle
                   checked={Boolean(channels[channel.key])}
                   disabled={channel.disabled || disabled}
-                  onChange={(e) =>
-                    onChange(
-                      channel.key === "inApp"
-                        ? "in_app_enabled"
-                        : "email_enabled",
-                      e.target.checked
-                    )
-                  }
+                  onChange={(e) => {
+                    if (channel.field) {
+                      onChange(channel.field, e.target.checked);
+                    }
+                  }}
                 />
               }
             />

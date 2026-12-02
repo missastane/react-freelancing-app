@@ -1,3 +1,4 @@
+
 import {
   Box,
   Divider,
@@ -12,6 +13,7 @@ export default function NotificationSectionCard({
   subtitle,
   children,
   right,
+  up,
 }) {
   const theme = useTheme();
 
@@ -27,14 +29,12 @@ export default function NotificationSectionCard({
     >
       <Box sx={{ p: { xs: 2, md: 2.5 } }}>
         <Stack
-          direction={{ xs: "column", sm: "row" }}
-          spacing={1.5}
-          sx={{
-            alignItems: { sm: "center" },
-            justifyContent: "space-between",
-          }}
+          direction="row"
+          spacing={2}
+          alignItems="flex-start"
+          justifyContent="space-between"
         >
-          <Box>
+          <Box sx={{ minWidth: 0 }}>
             <Typography sx={{ fontWeight: 800 }}>{title}</Typography>
 
             {subtitle ? (
@@ -44,8 +44,18 @@ export default function NotificationSectionCard({
             ) : null}
           </Box>
 
-          {right ? <Box sx={{ flexShrink: 0 }}>{right}</Box> : null}
+          {up ? (
+            <Box sx={{ flexShrink: 0 }}>
+              {up}
+            </Box>
+          ) : null}
         </Stack>
+
+        {right ? (
+          <Box sx={{ mt: 1 }}>
+            {right}
+          </Box>
+        ) : null}
       </Box>
 
       <Divider />

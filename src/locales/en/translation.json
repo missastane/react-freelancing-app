@@ -522,6 +522,10 @@
                     "title": "Email",
                     "desc": "Receive notifications via email."
                 },
+                "sms": {
+                    "title": "SMS",
+                    "desc": "Receive notifications via text message."
+                },
                 "push": {
                     "title": "Push",
                     "desc": "Browser/mobile push notifications (if supported)."
@@ -563,9 +567,9 @@
                     "title": "Proposal updates",
                     "desc": "Your proposal is viewed, shortlisted, accepted, or rejected."
                 },
-                "newProposals": {
-                    "title": "New proposals",
-                    "desc": "A freelancer submits a proposal on your project."
+                "proposals": {
+                    "title": "Proposals",
+                    "desc": "Receive notifications about new and updated proposals on your projects."
                 },
                 "projectActivity": {
                     "title": "Project activity",

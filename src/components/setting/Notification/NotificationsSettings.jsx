@@ -2,8 +2,6 @@
 import * as React from "react";
 import {
   Box,
-  Button,
-  Chip,
   Stack,
   Switch,
   useMediaQuery,
@@ -142,60 +140,15 @@ export default function NotificationsSettings() {
       <SettingsSectionHeader
         title={t("settings.notifications.title")}
         subtitle={t("settings.notifications.subtitle")}
-        right={
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={1}
-            sx={{
-              width: { xs: "100%", sm: "auto" },
-              minWidth: 0,
-              flexWrap: { sm: "wrap" },
-              alignItems: { xs: "stretch", sm: "center" },
-            }}
-          >
-            <Chip
-              size="small"
-              label={t("settings.notifications.enabledCount", {
-                count: totalOn,
-              })}
-              sx={{
-                alignSelf: { xs: "flex-start", sm: "center" },
-                borderRadius: 2,
-                border: `1px solid ${theme.palette.surface?.borderTint ??
-                  theme.palette.divider
-                  }`,
-                backgroundColor:
-                  theme.palette.surface?.soft ?? "transparent",
-              }}
-            />
-
-            <Button
-              fullWidth={!isSmUp}
-              variant="outlined"
-              disabled={updateCategories.isPending}
-              onClick={() => handleToggleAll(true)}
-            >
-              {t("settings.notifications.enableAll")}
-            </Button>
-
-            <Button
-              fullWidth={!isSmUp}
-              variant="outlined"
-              disabled={updateCategories.isPending}
-              onClick={() => handleToggleAll(false)}
-            >
-              {t("settings.notifications.disableAll")}
-            </Button>
-          </Stack>
-        }
       />
 
       <Stack spacing={2}>
         <DeliveryChannelsSection
           channels={{
-            inApp: channels.in_app,
-            email: channels.email,
-            push: channels.push,
+            inApp: channels?.in_app,
+            email: channels?.email,
+            sms: channels?.sms,
+            push: channels?.push,
           }}
           onChange={(key, value) =>
             handleUpdateSettings({
@@ -209,7 +162,9 @@ export default function NotificationsSettings() {
         <NotificationCategoriesSection
           categories={categories}
           onToggle={handleCategoryToggle}
+          onToggleAll={handleToggleAll}
           disabled={updateCategories.isPending}
+          isUpdating={updateCategories.isPending}
         />
 
         <QuietHoursSection
