@@ -625,468 +625,520 @@
                 }
             }
         },
-        "admin": {
-            "sidebar": {
-                "dashboard": "Dashboard",
-                "users": "Users",
-                "userManagement": "User Management",
-                "accessManagement": "Access Management",
-                "supportManagement": "Support Management",
+        "privacy": {
+            "title": "Privacy Settings",
+            "subtitle": "Manage your profile visibility, messaging, and personal information.",
+            "reset": "Reset",
+            "saveChanges": "Save changes",
+            "saving": "Saving...",
+            "loadError": "Failed to load privacy settings.",
+            "saveError": "Failed to update privacy settings.",
+            "profileVisibility": {
+                "title": "Profile visibility",
+                "subtitle": "Control who can see your profile and how it appears in search.",
+                "visibility": "Profile visibility",
+                "visibilityDesc": "Choose who can view your public profile.",
+                "public": "Public",
+                "platform": "Platform users",
+                "private": "Private",
+                "companyProfile": "Show company profile",
+                "companyProfileDesc": "Allow other users to view your company profile.",
+                "searchIndexing": "Allow search indexing",
+                "searchIndexingDesc": "Allow your profile to appear in platform search results.",
+                "privateNotice": "Search indexing is unavailable while your profile is private."
+            },
+            "messaging": {
+                "title": "Messaging",
+                "subtitle": "Manage who can contact you and what they can send.",
+                "whoCanMessage": "Who can message me",
+                "whoCanMessageDesc": "Choose who can start a new conversation with you.",
+                "everyone": "Everyone",
+                "nobody": "Nobody",
+                "allowAttachments": "Allow attachments",
+                "allowAttachmentsDesc": "Allow other users to send attachments in conversations.",
+                "nobodyNotice": "Nobody can start a new conversation with you while this setting is disabled. Existing conversations are not affected."
+            },
+            "presence": {
+                "title": "Presence",
+                "subtitle": "Control whether other users can see your activity.",
+                "showOnlineStatus": "Show online status",
+                "showOnlineStatusDesc": "Let other users know when you are online.",
+                "showLastSeen": "Show last seen",
+                "showLastSeenDesc": "Let other users see when you were last active."
+            },
+            "displayedInformation": {
+                "title": "Displayed information",
+                "subtitle": "Choose which information is visible on your profile.",
+                "showHourlyRate": "Show hourly rate",
+                "showHourlyRateDesc": "Display your hourly rate on your profile.",
+                "showAvailability": "Show availability",
+                "showAvailabilityDesc": "Let others know whether you are available for work.",
+                "showReviews": "Show reviews",
+                "showReviewsDesc": "Display your received reviews on your profile."
+            }
+        }
+    },
+    "admin": {
+        "sidebar": {
+            "dashboard": "Dashboard",
+            "users": "Users",
+            "userManagement": "User Management",
+            "accessManagement": "Access Management",
+            "supportManagement": "Support Management",
+            "roles": "Roles",
+            "permissions": "Permissions",
+            "departments": "Departments",
+            "skills": "Skills",
+            "localeManagement": "Location Management",
+            "provinces": "Provinces",
+            "financialManagement": "Financial Management",
+            "subscriptions": "Subscriptions",
+            "projects": "Projects",
+            "tickets": "Tickets",
+            "content": "Content",
+            "reports": "Reports",
+            "settings": "Settings"
+        },
+        "users": {
+            "title": "Admin Users",
+            "subtitle": "Manage system administrators.",
+            "add": "Add Administrator",
+            "searchPlaceholder": "Search administrators...",
+            "loadError": "Failed to load administrators.",
+            "noSearchResults": "No administrators match your search.",
+            "empty": "No administrators found.",
+            "table": {
+                "id": "ID",
+                "status": "Status",
+                "actions": "Actions"
+            },
+            "fields": {
+                "firstName": "First Name",
+                "lastName": "Last Name",
+                "email": "Email Address",
+                "mobile": "Mobile Number",
+                "username": "Username"
+            },
+            "status": {
+                "active": "Active",
+                "inactive": "Inactive"
+            },
+            "actions": {
+                "view": "View",
+                "edit": "Edit",
+                "activate": "Activate",
+                "deactivate": "Deactivate",
+                "manageAccess": "Manage roles & permissions",
+                "manageRoles": "Manage Roles",
+                "managePermissions": "Manage Permissions",
+                "manageDepartments": "Manage Departments"
+            },
+            "placeholders": {
+                "firstName": "Enter first name",
+                "lastName": "Enter last name"
+            },
+            "create": {
+                "title": "Create New Administrator",
+                "subtitle": "Add a new administrator to your system",
+                "submit": "Create Administrator",
+                "creating": "Creating...",
+                "infoTitle": "Administrator Information",
+                "infoSubtitle": "Enter the basic information of the new administrator.",
+                "accountTitle": "Account Setup",
+                "accountSubtitle": "Login credentials will be generated automatically.",
+                "accountDescription": "A username and temporary password will be generated automatically. The administrator will receive an email to set their password.",
+                "success": "Administrator created successfully.",
+                "error": "Failed to create administrator."
+            },
+            "details": {
+                "title": "Administrator Details",
+                "subtitle": "View administrator profile and access information",
+                "loadError": "Failed to load administrator details.",
+                "basicInfo": "Personal Information",
+                "accountInfo": "Account Information",
+                "mobile": "Mobile Number",
+                "nationalCode": "National Code",
+                "gender": "Gender",
+                "birthDate": "Birth Date",
+                "activeRole": "Active Role",
+                "emailVerified": "Email Verification",
+                "mobileVerified": "Mobile Verification",
+                "notVerified": "Not verified",
+                "activation": "Activation Status",
+                "activationDate": "Activation Date",
+                "createdAt": "Created At",
+                "updatedAt": "Last Updated",
+                "aboutMe": "About Me",
                 "roles": "Roles",
                 "permissions": "Permissions",
-                "departments": "Departments",
-                "skills": "Skills",
-                "localeManagement": "Location Management",
-                "provinces": "Provinces",
-                "financialManagement": "Financial Management",
-                "subscriptions": "Subscriptions",
-                "projects": "Projects",
-                "tickets": "Tickets",
-                "content": "Content",
-                "reports": "Reports",
-                "settings": "Settings"
+                "noRoles": "No roles assigned.",
+                "noPermissions": "No permissions assigned."
             },
-            "users": {
-                "title": "Admin Users",
-                "subtitle": "Manage system administrators.",
-                "add": "Add Administrator",
-                "searchPlaceholder": "Search administrators...",
-                "loadError": "Failed to load administrators.",
-                "noSearchResults": "No administrators match your search.",
-                "empty": "No administrators found.",
-                "table": {
-                    "id": "ID",
-                    "status": "Status",
-                    "actions": "Actions"
-                },
-                "fields": {
-                    "firstName": "First Name",
-                    "lastName": "Last Name",
-                    "email": "Email Address",
-                    "mobile": "Mobile Number",
-                    "username": "Username"
-                },
-                "status": {
-                    "active": "Active",
-                    "inactive": "Inactive"
-                },
-                "actions": {
-                    "view": "View",
-                    "edit": "Edit",
-                    "activate": "Activate",
-                    "deactivate": "Deactivate",
-                    "manageAccess": "Manage roles & permissions",
-                    "manageRoles": "Manage Roles",
-                    "managePermissions": "Manage Permissions",
-                    "manageDepartments": "Manage Departments"
-                },
-                "placeholders": {
-                    "firstName": "Enter first name",
-                    "lastName": "Enter last name"
-                },
-                "create": {
-                    "title": "Create New Administrator",
-                    "subtitle": "Add a new administrator to your system",
-                    "submit": "Create Administrator",
-                    "creating": "Creating...",
-                    "infoTitle": "Administrator Information",
-                    "infoSubtitle": "Enter the basic information of the new administrator.",
-                    "accountTitle": "Account Setup",
-                    "accountSubtitle": "Login credentials will be generated automatically.",
-                    "accountDescription": "A username and temporary password will be generated automatically. The administrator will receive an email to set their password.",
-                    "success": "Administrator created successfully.",
-                    "error": "Failed to create administrator."
-                },
-                "details": {
-                    "title": "Administrator Details",
-                    "subtitle": "View administrator profile and access information",
-                    "loadError": "Failed to load administrator details.",
-                    "basicInfo": "Personal Information",
-                    "accountInfo": "Account Information",
-                    "mobile": "Mobile Number",
-                    "nationalCode": "National Code",
-                    "gender": "Gender",
-                    "birthDate": "Birth Date",
-                    "activeRole": "Active Role",
-                    "emailVerified": "Email Verification",
-                    "mobileVerified": "Mobile Verification",
-                    "notVerified": "Not verified",
-                    "activation": "Activation Status",
-                    "activationDate": "Activation Date",
-                    "createdAt": "Created At",
-                    "updatedAt": "Last Updated",
-                    "aboutMe": "About Me",
-                    "roles": "Roles",
-                    "permissions": "Permissions",
-                    "noRoles": "No roles assigned.",
-                    "noPermissions": "No permissions assigned."
-                },
-                "update": {
-                    "title": "Edit Administrator",
-                    "loadError": "Failed to load administrator information.",
-                    "error": "Failed to update administrator.",
-                    "updating": "Updating..."
-                },
-                "confirm": {
-                    "activateTitle": "Activate Admin",
-                    "deactivateTitle": "Deactivate Admin",
-                    "activateMessage": "Are you sure you want to activate this account?",
-                    "deactivateMessage": "Are you sure you want to deactivate this account?",
-                    "deactivateDescription": "This user will no longer have access to the panel.",
-                    "activateDescription": "User access will be restored immediately."
-                },
-                "roles": {
-                    "title": "Manage Roles",
-                    "available": "Available Roles",
-                    "description": "Select the roles you want to assign to this admin.",
-                    "loadError": "Failed to load roles. Please try again.",
-                    "empty": "No roles available."
-                },
-                "permissions": {
-                    "title": "Manage Permissions",
-                    "available": "Available Permissions",
-                    "description": "Select the permissions assigned to this admin.",
-                    "loadError": "Failed to load permissions.",
-                    "empty": "No permissions are available."
-                },
-                "departments": {
-                    "title": "Manage Departments",
-                    "available": "Available Departments",
-                    "description": "Select the departments assigned to this admin.",
-                    "empty": "No departments found.",
-                    "loadError": "Failed to load departments.",
-                    "inactive": "Inactive",
-                    "active": "Active"
-                },
-                "validation": {
-                    "firstNameRequired": "First name is required",
-                    "firstNameMax": "First name must not exceed 120 characters",
-                    "lastNameRequired": "Last name is required",
-                    "lastNameMax": "Last name must not exceed 120 characters",
-                    "invalidName": "Name contains invalid characters",
-                    "mobileLength": "Mobile number must contain exactly 11 digits",
-                    "emailRequired": "Email is required",
-                    "invalidEmail": "Please enter a valid email address",
-                    "invalidActivation": "Please select a valid account status."
-                }
+            "update": {
+                "title": "Edit Administrator",
+                "loadError": "Failed to load administrator information.",
+                "error": "Failed to update administrator.",
+                "updating": "Updating..."
+            },
+            "confirm": {
+                "activateTitle": "Activate Admin",
+                "deactivateTitle": "Deactivate Admin",
+                "activateMessage": "Are you sure you want to activate this account?",
+                "deactivateMessage": "Are you sure you want to deactivate this account?",
+                "deactivateDescription": "This user will no longer have access to the panel.",
+                "activateDescription": "User access will be restored immediately."
             },
             "roles": {
-                "title": "Role Management",
-                "subtitle": "View and manage system roles",
-                "searchPlaceholder": "Search roles...",
-                "add": "Add Role",
-                "loadError": "Failed to load roles",
-                "empty": "No roles found.",
-                "table": {
-                    "id": "ID",
-                    "permissionsCount": "Permissions Count",
-                    "actions": "Actions"
-                },
-                "fields": {
-                    "name": "Role Name",
-                    "guard": "Guard"
-                },
-                "actions": {
-                    "managePermissions": "Manage Permissions",
-                    "edit": "Edit",
-                    "delete": "Delete"
-                },
-                "create": {
-                    "title": "Create New Role",
-                    "subtitle": "Enter the information for the new role.",
-                    "submit": "Create Role",
-                    "creating": "Creating...",
-                    "error": "Failed to create role"
-                },
-                "update": {
-                    "title": "Edit Role",
-                    "subtitle": "Update the role name.",
-                    "updating": "Saving...",
-                    "loadError": "Failed to load role details",
-                    "error": "Failed to update role"
-                },
-                "permissions": {
-                    "title": "Manage Role Permissions",
-                    "loadError": "Failed to load role or permissions",
-                    "empty": "No permissions available.",
-                    "available": "Available Permissions",
-                    "description": "Select the permissions you want to assign to this role."
-                },
-                "confirm": {
-                    "deleteTitle": "Delete Role",
-                    "deleteMessage": "Are you sure you want to delete the role '{{name}}'?",
-                    "deleteDescription": "Deleting this role may also affect its assigned users and permissions."
-                },
-                "validation": {
-                    "nameRequired": "Role name is required."
-                }
+                "title": "Manage Roles",
+                "available": "Available Roles",
+                "description": "Select the roles you want to assign to this admin.",
+                "loadError": "Failed to load roles. Please try again.",
+                "empty": "No roles available."
             },
             "permissions": {
-                "title": "Permissions Management",
-                "subtitle": "Manage and view system-defined permissions",
-                "searchPlaceholder": "Search permissions...",
-                "add": "Add Permission",
-                "loadError": "Failed to load permissions",
-                "empty": "No permissions found",
-                "fields": {
-                    "name": "Permission Name",
-                    "guard": "Guard"
-                },
-                "table": {
-                    "id": "ID",
-                    "rolesCount": "Assigned Roles",
-                    "actions": "Actions"
-                },
-                "actions": {
-                    "edit": "Edit Permission",
-                    "delete": "Delete Permission",
-                    "manageRoles": "Manage Assigned Roles"
-                },
-                "create": {
-                    "title": "Create New Permission",
-                    "subtitle": "Enter the new permission information",
-                    "creating": "Creating...",
-                    "submit": "Create Permission",
-                    "error": "Failed to create permission"
-                },
-                "validation": {
-                    "nameRequired": "Permission name is required",
-                    "nameInvalid": "Permission name must start with an English letter and contain only English letters, numbers, and underscores"
-                },
-                "update": {
-                    "title": "Update Permission",
-                    "subtitle": "Edit the permission name",
-                    "updating": "Updating...",
-                    "loadError": "Failed to load permission details",
-                    "error": "Failed to update permission"
-                },
-                "roles": {
-                    "title": "Manage Assigned Roles",
-                    "loadError": "Failed to load roles or permission details",
-                    "empty": "No roles found",
-                    "available": "Available Roles",
-                    "description": "Select the roles that should have this permission."
-                },
-                "confirm": {
-                    "deleteTitle": "Delete Permission",
-                    "deleteMessage": "Are you sure you want to delete the permission \"{{name}}\"?",
-                    "deleteDescription": "Deleting this permission will also remove its availability for the associated roles."
-                }
+                "title": "Manage Permissions",
+                "available": "Available Permissions",
+                "description": "Select the permissions assigned to this admin.",
+                "loadError": "Failed to load permissions.",
+                "empty": "No permissions are available."
             },
-            "skills": {
-                "title": "Skill Management",
-                "subtitle": "View and search registered skills",
-                "searchPlaceholder": "Search by Persian or English title...",
-                "loadError": "Failed to load skills",
-                "empty": "No skills found",
-                "fields": {
-                    "persianTitle": "Persian Title",
-                    "originalTitle": "English Title"
-                },
-                "table": {
-                    "id": "ID",
-                    "actions": "Actions"
-                },
-                "add": "Add Skill",
-                "actions": {
-                    "edit": "Edit",
-                    "delete": "Delete"
-                },
-                "create": {
-                    "title": "Create New Skill",
-                    "subtitle": "Enter the information for the new skill",
-                    "creating": "Creating...",
-                    "submit": "Create Skill",
-                    "error": "Failed to create skill"
-                },
-                "update": {
-                    "title": "Update Skill",
-                    "subtitle": "Edit the skill information",
-                    "updating": "Updating...",
-                    "loadError": "Failed to load skill information",
-                    "error": "Failed to update skill"
-                },
-                "validation": {
-                    "persianTitleRequired": "Persian title is required",
-                    "persianTitleInvalid": "Persian title can only contain Persian letters and numbers",
-                    "originalTitleRequired": "English title is required",
-                    "originalTitleInvalid": "English title can only contain English letters and numbers"
-                },
-                "confirm": {
-                    "deleteTitle": "Delete Skill",
-                    "deleteMessage": "Are you sure you want to delete the skill \"{{name}}\"?",
-                    "deleteDescription": "This action cannot be undone."
-                }
+            "departments": {
+                "title": "Manage Departments",
+                "available": "Available Departments",
+                "description": "Select the departments assigned to this admin.",
+                "empty": "No departments found.",
+                "loadError": "Failed to load departments.",
+                "inactive": "Inactive",
+                "active": "Active"
             },
-            "provinces": {
-                "title": "Provinces Management",
-                "subtitle": "View and manage country provinces",
-                "searchPlaceholder": "Search provinces...",
-                "loadError": "Failed to load provinces",
-                "empty": "No provinces found",
-                "fields": {
-                    "name": "Province Name"
-                },
-                "table": {
-                    "id": "ID",
-                    "actions": "Actions"
-                },
-                "actions": {
-                    "manageCities": "Manage Cities",
-                    "edit": "Edit Province",
-                    "delete": "Delete Province"
-                },
-                "create": {
-                    "title": "Add Province",
-                    "subtitle": "Enter the information for the new province.",
-                    "submit": "Create Province",
-                    "creating": "Creating...",
-                    "error": "Failed to create province"
-                },
-                "update": {
-                    "title": "Edit Province",
-                    "subtitle": "Update the province name.",
-                    "updating": "Updating...",
-                    "loadError": "Failed to load province information",
-                    "error": "Failed to update province"
-                },
-                "confirm": {
-                    "deleteTitle": "Delete Province",
-                    "deleteMessage": "Are you sure you want to delete the province \"{{name}}\"?",
-                    "deleteDescription": "All cities associated with this province will also be permanently deleted. This operation cannot be undone."
-                },
-                "validation": {
-                    "nameMin": "Province name must be at least 2 characters.",
-                    "nameMax": "Province name must not exceed 120 characters.",
-                    "nameInvalid": "Province name may only contain letters, spaces, hyphens, and apostrophes."
-                }
+            "validation": {
+                "firstNameRequired": "First name is required",
+                "firstNameMax": "First name must not exceed 120 characters",
+                "lastNameRequired": "Last name is required",
+                "lastNameMax": "Last name must not exceed 120 characters",
+                "invalidName": "Name contains invalid characters",
+                "mobileLength": "Mobile number must contain exactly 11 digits",
+                "emailRequired": "Email is required",
+                "invalidEmail": "Please enter a valid email address",
+                "invalidActivation": "Please select a valid account status."
+            }
+        },
+        "roles": {
+            "title": "Role Management",
+            "subtitle": "View and manage system roles",
+            "searchPlaceholder": "Search roles...",
+            "add": "Add Role",
+            "loadError": "Failed to load roles",
+            "empty": "No roles found.",
+            "table": {
+                "id": "ID",
+                "permissionsCount": "Permissions Count",
+                "actions": "Actions"
             },
-            "cities": {
-                "title": "Province Cities",
-                "subtitle": "Manage the cities associated with this province.",
-                "searchPlaceholder": "Search cities...",
-                "loadError": "Failed to load cities.",
-                "empty": "No cities found.",
-                "fields": {
-                    "name": "City Name"
-                },
-                "table": {
-                    "id": "ID",
-                    "actions": "Actions"
-                },
-                "actions": {
-                    "edit": "Edit City",
-                    "delete": "Delete City"
-                },
-                "create": {
-                    "title": "Create City",
-                    "subtitle": "Add a new city to this province.",
-                    "submit": "Add City",
-                    "creating": "Creating...",
-                    "error": "Failed to create city."
-                },
-                "update": {
-                    "title": "Update City",
-                    "subtitle": "Edit the city information.",
-                    "updating": "Saving...",
-                    "loadError": "Failed to load city information.",
-                    "error": "Failed to update city."
-                },
-                "confirm": {
-                    "deleteTitle": "Delete City",
-                    "deleteMessage": "Are you sure you want to delete the city \"{{name}}\"?",
-                    "deleteDescription": "This action cannot be undone."
-                },
-                "validation": {
-                    "nameRequired": "City name is required.",
-                    "nameInvalid": "City name contains invalid characters."
-                }
+            "fields": {
+                "name": "Role Name",
+                "guard": "Guard"
             },
-            "subscriptions": {
-                "title": "Subscription Management",
-                "subtitle": "Manage subscription plans and their limitations",
-                "add": "Add Subscription",
-                "searchPlaceholder": "Search subscriptions...",
-                "empty": "No subscriptions found",
-                "loadError": "Failed to load subscriptions",
-                "table": {
-                    "id": "ID",
-                    "actions": "Actions"
-                },
-                "actions": {
-                    "show": "View details",
-                    "edit": "Edit",
-                    "delete": "Delete"
-                },
-                "create": {
-                    "title": "Add Subscription",
-                    "subtitle": "Enter subscription plan information and its features",
-                    "submit": "Create Subscription",
-                    "creating": "Creating...",
-                    "error": "Failed to create subscription",
-                    "basicInfo": "Basic Subscription Information",
-                    "basicInfoDescription": "Set the subscription name, price, duration, and commission rate",
-                    "monthlyLimits": "Monthly Limits",
-                    "monthlyLimitsDescription": "Define the monthly usage limits for this subscription",
-                    "features": "Subscription Features",
-                    "featuresDescription": "Define the capabilities and benefits included in this plan",
-                    "addFeature": "Add Feature",
-                    "removeFeature": "Remove Feature",
-                    "featureNumber": "Feature #{{number}}",
-                    "noFeatures": "No features have been added to this subscription yet"
-                },
-                "fields": {
-                    "name": "Subscription Name",
-                    "amount": "Subscription Price",
-                    "durationDays": "Duration (Days)",
-                    "commissionRate": "Commission Rate (%)",
-                    "maxTargetPerMonth": "Maximum Projects or Proposals per Month",
-                    "maxNotificationPerMonth": "Maximum Notifications per Month",
-                    "maxEmailPerMonth": "Maximum Emails per Month",
-                    "maxSmsPerMonth": "Maximum SMS Messages per Month",
-                    "maxViewDetailsPerMonth": "Maximum Detail Views per Month"
-                },
-                "featureFields": {
-                    "key": "Feature System Key",
-                    "persianKey": "Feature Persian Title",
-                    "value": "Feature Value",
-                    "valueType": "Value Type",
-                    "isLimited": "This feature has a usage limit"
-                },
-                "validation": {
-                    "featureKeyRequired": "Feature system key is required",
-                    "featurePersianKeyRequired": "Feature Persian title is required",
-                    "featureValueRequired": "Feature value is required",
-                    "featureValueTypeRequired": "Feature value type is required"
-                },
-                "confirm": {
-                    "deleteTitle": "Delete Subscription",
-                    "deleteMessage": "Are you sure you want to delete the subscription \"{{name}}\"?",
-                    "deleteDescription": "This action cannot be undone."
-                },
-                "details": {
-                    "title": "Subscription Details",
-                    "subtitle": "View subscription plan information, limits, and features",
-                    "basicInfo": "Basic Information",
-                    "monthlyLimits": "Monthly Limits",
-                    "perMonth": "Per Month",
-                    "days": "Days",
-                    "features": "Subscription Features",
-                    "noFeatures": "No features have been added to this subscription",
-                    "limited": "Limited",
-                    "unlimited": "Unlimited",
-                    "valueType": "Value Type",
-                    "createdAt": "Created At",
-                    "updatedAt": "Last Updated",
-                    "loadError": "Failed to load subscription details"
-                },
-                "update": {
-                    "title": "Edit Subscription",
-                    "subtitle": "Update subscription name",
-                    "updating": "Updating...",
-                    "loadError": "Failed to load subscription information",
-                    "error": "Failed to update subscription"
-                }
+            "actions": {
+                "managePermissions": "Manage Permissions",
+                "edit": "Edit",
+                "delete": "Delete"
+            },
+            "create": {
+                "title": "Create New Role",
+                "subtitle": "Enter the information for the new role.",
+                "submit": "Create Role",
+                "creating": "Creating...",
+                "error": "Failed to create role"
+            },
+            "update": {
+                "title": "Edit Role",
+                "subtitle": "Update the role name.",
+                "updating": "Saving...",
+                "loadError": "Failed to load role details",
+                "error": "Failed to update role"
+            },
+            "permissions": {
+                "title": "Manage Role Permissions",
+                "loadError": "Failed to load role or permissions",
+                "empty": "No permissions available.",
+                "available": "Available Permissions",
+                "description": "Select the permissions you want to assign to this role."
+            },
+            "confirm": {
+                "deleteTitle": "Delete Role",
+                "deleteMessage": "Are you sure you want to delete the role '{{name}}'?",
+                "deleteDescription": "Deleting this role may also affect its assigned users and permissions."
+            },
+            "validation": {
+                "nameRequired": "Role name is required."
+            }
+        },
+        "permissions": {
+            "title": "Permissions Management",
+            "subtitle": "Manage and view system-defined permissions",
+            "searchPlaceholder": "Search permissions...",
+            "add": "Add Permission",
+            "loadError": "Failed to load permissions",
+            "empty": "No permissions found",
+            "fields": {
+                "name": "Permission Name",
+                "guard": "Guard"
+            },
+            "table": {
+                "id": "ID",
+                "rolesCount": "Assigned Roles",
+                "actions": "Actions"
+            },
+            "actions": {
+                "edit": "Edit Permission",
+                "delete": "Delete Permission",
+                "manageRoles": "Manage Assigned Roles"
+            },
+            "create": {
+                "title": "Create New Permission",
+                "subtitle": "Enter the new permission information",
+                "creating": "Creating...",
+                "submit": "Create Permission",
+                "error": "Failed to create permission"
+            },
+            "validation": {
+                "nameRequired": "Permission name is required",
+                "nameInvalid": "Permission name must start with an English letter and contain only English letters, numbers, and underscores"
+            },
+            "update": {
+                "title": "Update Permission",
+                "subtitle": "Edit the permission name",
+                "updating": "Updating...",
+                "loadError": "Failed to load permission details",
+                "error": "Failed to update permission"
+            },
+            "roles": {
+                "title": "Manage Assigned Roles",
+                "loadError": "Failed to load roles or permission details",
+                "empty": "No roles found",
+                "available": "Available Roles",
+                "description": "Select the roles that should have this permission."
+            },
+            "confirm": {
+                "deleteTitle": "Delete Permission",
+                "deleteMessage": "Are you sure you want to delete the permission \"{{name}}\"?",
+                "deleteDescription": "Deleting this permission will also remove its availability for the associated roles."
+            }
+        },
+        "skills": {
+            "title": "Skill Management",
+            "subtitle": "View and search registered skills",
+            "searchPlaceholder": "Search by Persian or English title...",
+            "loadError": "Failed to load skills",
+            "empty": "No skills found",
+            "fields": {
+                "persianTitle": "Persian Title",
+                "originalTitle": "English Title"
+            },
+            "table": {
+                "id": "ID",
+                "actions": "Actions"
+            },
+            "add": "Add Skill",
+            "actions": {
+                "edit": "Edit",
+                "delete": "Delete"
+            },
+            "create": {
+                "title": "Create New Skill",
+                "subtitle": "Enter the information for the new skill",
+                "creating": "Creating...",
+                "submit": "Create Skill",
+                "error": "Failed to create skill"
+            },
+            "update": {
+                "title": "Update Skill",
+                "subtitle": "Edit the skill information",
+                "updating": "Updating...",
+                "loadError": "Failed to load skill information",
+                "error": "Failed to update skill"
+            },
+            "validation": {
+                "persianTitleRequired": "Persian title is required",
+                "persianTitleInvalid": "Persian title can only contain Persian letters and numbers",
+                "originalTitleRequired": "English title is required",
+                "originalTitleInvalid": "English title can only contain English letters and numbers"
+            },
+            "confirm": {
+                "deleteTitle": "Delete Skill",
+                "deleteMessage": "Are you sure you want to delete the skill \"{{name}}\"?",
+                "deleteDescription": "This action cannot be undone."
+            }
+        },
+        "provinces": {
+            "title": "Provinces Management",
+            "subtitle": "View and manage country provinces",
+            "searchPlaceholder": "Search provinces...",
+            "loadError": "Failed to load provinces",
+            "empty": "No provinces found",
+            "fields": {
+                "name": "Province Name"
+            },
+            "table": {
+                "id": "ID",
+                "actions": "Actions"
+            },
+            "actions": {
+                "manageCities": "Manage Cities",
+                "edit": "Edit Province",
+                "delete": "Delete Province"
+            },
+            "create": {
+                "title": "Add Province",
+                "subtitle": "Enter the information for the new province.",
+                "submit": "Create Province",
+                "creating": "Creating...",
+                "error": "Failed to create province"
+            },
+            "update": {
+                "title": "Edit Province",
+                "subtitle": "Update the province name.",
+                "updating": "Updating...",
+                "loadError": "Failed to load province information",
+                "error": "Failed to update province"
+            },
+            "confirm": {
+                "deleteTitle": "Delete Province",
+                "deleteMessage": "Are you sure you want to delete the province \"{{name}}\"?",
+                "deleteDescription": "All cities associated with this province will also be permanently deleted. This operation cannot be undone."
+            },
+            "validation": {
+                "nameMin": "Province name must be at least 2 characters.",
+                "nameMax": "Province name must not exceed 120 characters.",
+                "nameInvalid": "Province name may only contain letters, spaces, hyphens, and apostrophes."
+            }
+        },
+        "cities": {
+            "title": "Province Cities",
+            "subtitle": "Manage the cities associated with this province.",
+            "searchPlaceholder": "Search cities...",
+            "loadError": "Failed to load cities.",
+            "empty": "No cities found.",
+            "fields": {
+                "name": "City Name"
+            },
+            "table": {
+                "id": "ID",
+                "actions": "Actions"
+            },
+            "actions": {
+                "edit": "Edit City",
+                "delete": "Delete City"
+            },
+            "create": {
+                "title": "Create City",
+                "subtitle": "Add a new city to this province.",
+                "submit": "Add City",
+                "creating": "Creating...",
+                "error": "Failed to create city."
+            },
+            "update": {
+                "title": "Update City",
+                "subtitle": "Edit the city information.",
+                "updating": "Saving...",
+                "loadError": "Failed to load city information.",
+                "error": "Failed to update city."
+            },
+            "confirm": {
+                "deleteTitle": "Delete City",
+                "deleteMessage": "Are you sure you want to delete the city \"{{name}}\"?",
+                "deleteDescription": "This action cannot be undone."
+            },
+            "validation": {
+                "nameRequired": "City name is required.",
+                "nameInvalid": "City name contains invalid characters."
+            }
+        },
+        "subscriptions": {
+            "title": "Subscription Management",
+            "subtitle": "Manage subscription plans and their limitations",
+            "add": "Add Subscription",
+            "searchPlaceholder": "Search subscriptions...",
+            "empty": "No subscriptions found",
+            "loadError": "Failed to load subscriptions",
+            "table": {
+                "id": "ID",
+                "actions": "Actions"
+            },
+            "actions": {
+                "show": "View details",
+                "edit": "Edit",
+                "delete": "Delete"
+            },
+            "create": {
+                "title": "Add Subscription",
+                "subtitle": "Enter subscription plan information and its features",
+                "submit": "Create Subscription",
+                "creating": "Creating...",
+                "error": "Failed to create subscription",
+                "basicInfo": "Basic Subscription Information",
+                "basicInfoDescription": "Set the subscription name, price, duration, and commission rate",
+                "monthlyLimits": "Monthly Limits",
+                "monthlyLimitsDescription": "Define the monthly usage limits for this subscription",
+                "features": "Subscription Features",
+                "featuresDescription": "Define the capabilities and benefits included in this plan",
+                "addFeature": "Add Feature",
+                "removeFeature": "Remove Feature",
+                "featureNumber": "Feature #{{number}}",
+                "noFeatures": "No features have been added to this subscription yet"
+            },
+            "fields": {
+                "name": "Subscription Name",
+                "amount": "Subscription Price",
+                "durationDays": "Duration (Days)",
+                "commissionRate": "Commission Rate (%)",
+                "maxTargetPerMonth": "Maximum Projects or Proposals per Month",
+                "maxNotificationPerMonth": "Maximum Notifications per Month",
+                "maxEmailPerMonth": "Maximum Emails per Month",
+                "maxSmsPerMonth": "Maximum SMS Messages per Month",
+                "maxViewDetailsPerMonth": "Maximum Detail Views per Month"
+            },
+            "featureFields": {
+                "key": "Feature System Key",
+                "persianKey": "Feature Persian Title",
+                "value": "Feature Value",
+                "valueType": "Value Type",
+                "isLimited": "This feature has a usage limit"
+            },
+            "validation": {
+                "featureKeyRequired": "Feature system key is required",
+                "featurePersianKeyRequired": "Feature Persian title is required",
+                "featureValueRequired": "Feature value is required",
+                "featureValueTypeRequired": "Feature value type is required"
+            },
+            "confirm": {
+                "deleteTitle": "Delete Subscription",
+                "deleteMessage": "Are you sure you want to delete the subscription \"{{name}}\"?",
+                "deleteDescription": "This action cannot be undone."
+            },
+            "details": {
+                "title": "Subscription Details",
+                "subtitle": "View subscription plan information, limits, and features",
+                "basicInfo": "Basic Information",
+                "monthlyLimits": "Monthly Limits",
+                "perMonth": "Per Month",
+                "days": "Days",
+                "features": "Subscription Features",
+                "noFeatures": "No features have been added to this subscription",
+                "limited": "Limited",
+                "unlimited": "Unlimited",
+                "valueType": "Value Type",
+                "createdAt": "Created At",
+                "updatedAt": "Last Updated",
+                "loadError": "Failed to load subscription details"
+            },
+            "update": {
+                "title": "Edit Subscription",
+                "subtitle": "Update subscription name",
+                "updating": "Updating...",
+                "loadError": "Failed to load subscription information",
+                "error": "Failed to update subscription"
             }
         }
     }

@@ -18,7 +18,7 @@ import SecuritySettings from "../components/setting/Security/SecuritySettings";
 import NotificationsSettings from "../components/setting/Notification/NotificationsSettings";
 import SettingsLayout from "../components/setting/shared/SettingsLayout";
 import ActivityLogSettings from "../components/setting/shared/ActivityLogSettings";
-import PrivacySettings from "../components/setting/shared/PrivacySettings";
+import PrivacySettings from "../components/setting/Privacy/PrivacySettings";
 import ConnectedAccountsSettings from "../components/setting/shared/ConnectedAccountsSettings";
 import AdminProjectCategories from "../components/admin/pages/AdminProjectCategories";
 import AdminLayout from "../components/admin/layouts/AdminLayout";
