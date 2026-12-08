@@ -186,6 +186,22 @@
             "retrying": "Retrying...",
             "tryAgain": "Try again",
             "goToLogin": "Go to login"
+        },
+        "oauth": {
+            "callbackInvalid": "The OAuth callback information is invalid or missing.",
+            "callbackFailed": "Unable to complete OAuth authentication.",
+            "unexpectedResponse": "An unexpected response was received from the server.",
+            "registrationFailed": "Unable to complete your registration.",
+            "processingTitle": "Completing authentication",
+            "processingSubtitle": "Please wait while we securely sign you in.",
+            "processing": "Processing your OAuth authentication...",
+            "errorTitle": "Authentication failed",
+            "errorSubtitle": "We couldn't complete your sign-in.",
+            "backToLogin": "Back to login",
+            "completeRegistrationTitle": "Complete your registration",
+            "completeRegistrationSubtitle": "Choose how you want to use the platform.",
+            "completingRegistration": "Creating your account...",
+            "completeRegistration": "Continue"
         }
     },
     "profile": {

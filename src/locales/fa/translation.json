@@ -186,6 +186,22 @@
       "retrying": "در حال تلاش مجدد...",
       "tryAgain": "تلاش مجدد",
       "goToLogin": "رفتن به صفحه ورود"
+    },
+    "oauth": {
+      "callbackInvalid": "اطلاعات بازگشت از سرویس احراز هویت نامعتبر یا ناقص است.",
+      "callbackFailed": "احراز هویت از طریق سرویس خارجی انجام نشد.",
+      "unexpectedResponse": "پاسخ غیرمنتظره‌ای از سرور دریافت شد.",
+      "registrationFailed": "ثبت‌نام شما انجام نشد.",
+      "processingTitle": "در حال تکمیل احراز هویت",
+      "processingSubtitle": "لطفاً منتظر بمانید تا ورود شما با امنیت کامل انجام شود.",
+      "processing": "در حال پردازش اطلاعات احراز هویت...",
+      "errorTitle": "احراز هویت ناموفق بود",
+      "errorSubtitle": "متأسفانه امکان تکمیل ورود وجود نداشت.",
+      "backToLogin": "بازگشت به ورود",
+      "completeRegistrationTitle": "تکمیل ثبت‌نام",
+      "completeRegistrationSubtitle": "نحوه استفاده از پلتفرم را انتخاب کنید.",
+      "completingRegistration": "در حال ایجاد حساب کاربری...",
+      "completeRegistration": "ادامه"
     }
   },
   "profile": {

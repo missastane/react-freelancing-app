@@ -18,28 +18,23 @@ import {
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
-import GoogleIcon from "@mui/icons-material/Google";
-import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
-
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import AuthLayout from "./AuthLayout";
 import { useLogin } from "../../hooks/auth/useLogin";
-import { useVerifyTwoFactorLogin } from "../../hooks/auth/useVerifyTwoFactorLogin";
 import { useAuth } from "../../context/AuthContext";
-
+import TwoFactorLoginForm from "./TwoFactorLoginForm";
 import { createLoginSchema } from "../../schemas/auth/loginSchema";
-import { createTwoFactorLoginSchema } from "../../schemas/auth/twoFactorLoginSchema";
+import GoogleOAuthButton from "./OAuth/GoogleOAuthButton";
 
 export default function LoginPage() {
     const [show, setShow] = useState(false);
     const [rememberMe, setRememberMe] = useState(false);
 
     const [challengeToken, setChallengeToken] = useState(null);
-    const [verificationMethod, setVerificationMethod] = useState("authenticator");
     const [loginFlowError, setLoginFlowError] = useState(null);
 
     const navigate = useNavigate();
@@ -48,11 +43,6 @@ export default function LoginPage() {
     const loginSchema = useMemo(
         () => createLoginSchema(t),
         [t]
-    );
-
-    const twoFactorSchema = useMemo(
-        () => createTwoFactorLoginSchema(t, verificationMethod),
-        [t, verificationMethod]
     );
 
     const {
@@ -69,33 +59,12 @@ export default function LoginPage() {
     });
 
     const {
-        register: registerTwoFactor,
-        handleSubmit: handleTwoFactorSubmit,
-        reset: resetTwoFactorForm,
-        watch: watchTwoFactor,
-        control: twoFactorControl,
-        formState: { errors: twoFactorErrors },
-    } = useForm({
-        resolver: zodResolver(twoFactorSchema),
-        mode: "onChange",
-        defaultValues: {
-            code: "",
-            trust_device: false,
-            device_name: "",
-        },
-    });
-
-    const trustDevice = watchTwoFactor("trust_device");
-
-    const {
         isAuthenticated,
         isInitializing,
         startAuth,
     } = useAuth();
 
     const loginMutation = useLogin();
-
-    const verifyMutation = useVerifyTwoFactorLogin();
 
     useEffect(() => {
         if (isAuthenticated && !isInitializing) {
@@ -127,8 +96,6 @@ export default function LoginPage() {
                         data?.challenge_token
                     ) {
                         setChallengeToken(data.challenge_token);
-                        resetTwoFactorForm();
-                        verifyMutation.reset();
                         return;
                     }
 
@@ -140,57 +107,15 @@ export default function LoginPage() {
         );
     };
 
-    const onVerifyTwoFactor = (values) => {
-        const payload = {
-            challenge_token: challengeToken,
-            code: values.code.trim(),
-            trust_device: values.trust_device,
-        };
-
-        if (values.trust_device && values.device_name?.trim()) {
-            payload.device_name = values.device_name.trim();
-        }
-
-        verifyMutation.mutate(payload, {
-            onSuccess: (response) => {
-                const accessToken = response?.data?.access_token;
-
-                if (!accessToken) {
-                    setLoginFlowError(
-                        t("auth.login.unexpectedResponse")
-                    );
-                    return;
-                }
-
-                startAuth(accessToken);
-            },
-        });
-    };
-
-    const handleVerificationMethodChange = (method) => {
-        setVerificationMethod(method);
-        resetTwoFactorForm();
-        verifyMutation.reset();
-        setLoginFlowError(null);
-    };
-
     const handleBackToLogin = () => {
         setChallengeToken(null);
-        setVerificationMethod("authenticator");
         setLoginFlowError(null);
-
-        resetTwoFactorForm();
-        verifyMutation.reset();
         loginMutation.reset();
     };
 
     const loginErrorMessage =
         loginMutation.error?.response?.data?.message ||
         t("auth.login.generalError");
-
-    const verificationErrorMessage =
-        verifyMutation.error?.response?.data?.message ||
-        t("auth.login.twoFactor.generalError");
 
     return (
         <AuthLayout
@@ -318,18 +243,7 @@ export default function LoginPage() {
                             {t("common.or")}
                         </Divider>
 
-                        <Button
-                            type="button"
-                            size="large"
-                            variant="outlined"
-                            startIcon={<GoogleIcon />}
-                            sx={{ py: 1.1 }}
-                            onClick={() =>
-                                console.log("google sign-in placeholder")
-                            }
-                        >
-                            {t("auth.login.googleSignIn")}
-                        </Button>
+                        <GoogleOAuthButton />
 
                         <Typography
                             variant="body2"
@@ -348,148 +262,11 @@ export default function LoginPage() {
                     </Stack>
                 </Box>
             ) : (
-                <Box
-                    component="form"
-                    onSubmit={handleTwoFactorSubmit(onVerifyTwoFactor)}
-                >
-                    <Stack spacing={2.2}>
-                        <Typography
-                            variant="body2"
-                            color="text.secondary"
-                        >
-                            {verificationMethod === "authenticator"
-                                ? t("auth.login.twoFactor.authenticatorDescription")
-                                : t("auth.login.twoFactor.recoveryDescription")}
-                        </Typography>
-
-                        <Box
-                            sx={{
-                                display: "flex",
-                                gap: 1,
-                            }}
-                        >
-                            <Button
-                                fullWidth
-                                variant={
-                                    verificationMethod === "authenticator"
-                                        ? "contained"
-                                        : "outlined"
-                                }
-                                onClick={() =>
-                                    handleVerificationMethodChange("authenticator")
-                                }
-                                type="button"
-                            >
-                                {t("auth.login.twoFactor.authenticator")}
-                            </Button>
-
-                            <Button
-                                fullWidth
-                                variant={
-                                    verificationMethod === "recovery"
-                                        ? "contained"
-                                        : "outlined"
-                                }
-                                onClick={() =>
-                                    handleVerificationMethodChange("recovery")
-                                }
-                                type="button"
-                            >
-                                {t("auth.login.twoFactor.recoveryCode")}
-                            </Button>
-                        </Box>
-
-                        <TextField
-                            {...registerTwoFactor("code")}
-                            label={
-                                verificationMethod === "authenticator"
-                                    ? t("auth.login.twoFactor.authenticatorCode")
-                                    : t("auth.login.twoFactor.recoveryCode")
-                            }
-                            placeholder={
-                                verificationMethod === "authenticator"
-                                    ? "000000"
-                                    : "A1B2C3D4E5"
-                            }
-                            autoComplete="one-time-code"
-                            error={!!twoFactorErrors.code}
-                            helperText={twoFactorErrors.code?.message}
-                            inputProps={{
-                                inputMode:
-                                    verificationMethod === "authenticator"
-                                        ? "numeric"
-                                        : "text",
-                                maxLength:
-                                    verificationMethod === "authenticator"
-                                        ? 6
-                                        : 10,
-                            }}
-                        />
-
-                        <Controller
-                            name="trust_device"
-                            control={twoFactorControl}
-                            render={({ field }) => (
-                                <FormControlLabel
-                                    control={
-                                        <Checkbox
-                                            checked={Boolean(field.value)}
-                                            onChange={(event) =>
-                                                field.onChange(event.target.checked)
-                                            }
-                                            size="small"
-                                        />
-                                    }
-                                    label={
-                                        <Typography variant="body2">
-                                            {t("auth.login.twoFactor.trustDevice")}
-                                        </Typography>
-                                    }
-                                />
-                            )}
-                        />
-
-                        {trustDevice && (
-                            <TextField
-                                {...registerTwoFactor("device_name")}
-                                label={t("auth.login.twoFactor.deviceName")}
-                                placeholder={t("auth.login.twoFactor.deviceNamePlaceholder")}
-                                error={!!twoFactorErrors.device_name}
-                                helperText={twoFactorErrors.device_name?.message}
-                                inputProps={{
-                                    maxLength: 100,
-                                }}
-                            />
-                        )}
-
-                        {(verifyMutation.isError || loginFlowError) && (
-                            <Alert severity="error">
-                                {loginFlowError || verificationErrorMessage}
-                            </Alert>
-                        )}
-
-                        <Button
-                            type="submit"
-                            size="large"
-                            variant="contained"
-                            sx={{ py: 1.2 }}
-                            disabled={verifyMutation.isPending}
-                        >
-                            {verifyMutation.isPending
-                                ? t("auth.login.twoFactor.verifying")
-                                : t("auth.login.twoFactor.verify")}
-                        </Button>
-
-                        <Button
-                            type="button"
-                            variant="text"
-                            startIcon={<ArrowBackOutlinedIcon />}
-                            onClick={handleBackToLogin}
-                        >
-                            {t("auth.login.twoFactor.backToLogin")}
-                        </Button>
-                    </Stack>
-                </Box>
+                <TwoFactorLoginForm
+                    challengeToken={challengeToken}
+                    onSuccess={startAuth}
+                    onBack={handleBackToLogin}
+                />
             )}
         </AuthLayout>
     );

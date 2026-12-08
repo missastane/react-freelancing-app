@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import MainLayout from "../components/layouts/MainLayout";
 import LoginPage from "../components/auth/LoginPage";
 import RegisterPage from "../components/auth/RegisterPage";
+import OAuthCallbackPage from "../components/auth/OAuthCallbackPage";
 import ProjectsPage from "../components/projects/freelancer/ProjectsPage";
 import MyProjectsPage from "../components/projects/employer/MyProjectsPage";
 import MessagesPage from "../components/messages/MessagesPage";
@@ -73,7 +74,11 @@ export const Router = createBrowserRouter([
       {
         path: "reset-password",
         element: <ResetPasswordPage />,
-      }
+      },
+      {
+        path: "oauth/callback",
+        element: <OAuthCallbackPage />,
+      },
     ],
   },
   {
