@@ -50,7 +50,7 @@ export default function ConnectedAccountSettings() {
             recommended: isFreelancer,
         },
         {
-            key: "linkedin",
+            key: "linkedin-openid",
             name: "LinkedIn",
             description: isFreelancer
                 ? t("settings.connectedAccounts.providers.linkedin.freelancerDescription")

@@ -1,0 +1,47 @@
+
+import { Button } from "@mui/material";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import { useTranslation } from "react-i18next";
+
+import { useOAuthRedirect } from "../../../hooks/oauth/useOAuthRedirect";
+import { useNotification } from "../../../hooks/useNotification";
+
+const GitHubOAuthButton = () => {
+    const { t } = useTranslation();
+    const { showNotification } = useNotification();
+
+    const oauthMutation = useOAuthRedirect();
+
+    const handleClick = () => {
+        oauthMutation.mutate("github", {
+            onSuccess: (url) => {
+                window.location.assign(url);
+            },
+            onError: (error) => {
+                showNotification(
+                    error?.response?.data?.message ||
+                        t("errors.somethingWentWrong"),
+                    "error"
+                );
+            },
+        });
+    };
+
+    return (
+        <Button
+            type="button"
+            size="large"
+            variant="outlined"
+            startIcon={<GitHubIcon />}
+            sx={{ py: 1.1 }}
+            onClick={handleClick}
+            disabled={oauthMutation.isPending}
+        >
+            {oauthMutation.isPending
+                ? t("common.loading")
+                : t("auth.login.githubSignIn")}
+        </Button>
+    );
+};
+
+export default GitHubOAuthButton;

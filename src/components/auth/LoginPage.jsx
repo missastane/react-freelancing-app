@@ -29,6 +29,8 @@ import { useAuth } from "../../context/AuthContext";
 import TwoFactorLoginForm from "./TwoFactorLoginForm";
 import { createLoginSchema } from "../../schemas/auth/loginSchema";
 import GoogleOAuthButton from "./OAuth/GoogleOAuthButton";
+import GitHubOAuthButton from "./OAuth/GitHubOAuthButton";
+import LinkedInOAuthButton from "./OAuth/LinkedInOAuthButton";
 
 export default function LoginPage() {
     const [show, setShow] = useState(false);
@@ -243,7 +245,11 @@ export default function LoginPage() {
                             {t("common.or")}
                         </Divider>
 
-                        <GoogleOAuthButton />
+                        <Stack spacing={1.5}>
+                            <GoogleOAuthButton />
+                            <GitHubOAuthButton />
+                            <LinkedInOAuthButton />
+                        </Stack>
 
                         <Typography
                             variant="body2"

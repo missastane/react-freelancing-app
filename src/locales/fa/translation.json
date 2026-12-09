@@ -114,6 +114,8 @@
       "signingIn": "در حال ورود...",
       "submit": "ورود",
       "googleSignIn": "ورود با گوگل",
+      "githubSignIn": "ورود با گیت‌هاب",
+      "linkedinSignIn": "ورود با لینکدین",
       "noAccount": "حساب کاربری ندارید؟",
       "createAccount": "ایجاد حساب کاربری",
       "generalError": "مشکلی پیش آمده است. لطفاً دوباره تلاش کنید.",

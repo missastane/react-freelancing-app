@@ -7,7 +7,7 @@ import {
 
 const authPrefix = "/auth";
 
-const supportedProviders = ["google", "github", "linkedin"];
+const supportedProviders = ["google", "github", "linkedin-openid"];
 
 export const getOAuthRedirectUrl = async (provider) => {
     if (!supportedProviders.includes(provider)) {

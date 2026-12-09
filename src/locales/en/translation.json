@@ -114,6 +114,8 @@
             "signingIn": "Signing in...",
             "submit": "Sign in",
             "googleSignIn": "Continue with Google",
+            "githubSignIn": "Continue with GitHub",
+            "linkedinSignIn": "Continue with LinkedIn",
             "noAccount": "Don't have an account?",
             "createAccount": "Create one",
             "generalError": "Something went wrong. Please try again.",
