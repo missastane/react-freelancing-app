@@ -20,7 +20,7 @@ import NotificationsSettings from "../components/setting/Notification/Notificati
 import SettingsLayout from "../components/setting/shared/SettingsLayout";
 import ActivityLogSettings from "../components/setting/shared/ActivityLogSettings";
 import PrivacySettings from "../components/setting/Privacy/PrivacySettings";
-import ConnectedAccountsSettings from "../components/setting/shared/ConnectedAccountsSettings";
+import ConnectedAccountsSettings from "../components/setting/ConnectedAccount/ConnectedAccountsSettings";
 import AdminProjectCategories from "../components/admin/pages/AdminProjectCategories";
 import AdminLayout from "../components/admin/layouts/AdminLayout";
 import AdminDashboard from "../components/admin/pages/dashboard/AdminDashboard";

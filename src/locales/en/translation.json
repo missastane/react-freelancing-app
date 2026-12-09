@@ -692,6 +692,32 @@
                 "showReviews": "Show reviews",
                 "showReviewsDesc": "Display your received reviews on your profile."
             }
+        },
+        "connectedAccounts": {
+            "notice": "Connected accounts can be used for sign-in and identity verification. You can disconnect anytime, but it’s recommended to keep at least one sign-in method connected.",
+            "connected": "Connected",
+            "notConnected": "Not connected",
+            "recommended": "Recommended",
+            "signedInAs": "Signed in as:",
+            "connect": "Connect",
+            "disconnect": "Disconnect",
+              "title": "Connected accounts",
+            "subtitle": "Connect external accounts for faster sign-in and additional identity verification.",
+            "connectedCount": "{{count}} connected",
+            "connectComingSoon": "Connecting external accounts will be available soon.",
+            "providers": {
+                "google": {
+                    "description": "Use Google to sign in faster and secure your account."
+                },
+                "github": {
+                    "freelancerDescription": "Link GitHub to showcase your work and streamline profile verification.",
+                    "employerDescription": "Link GitHub if you collaborate with engineering teams."
+                },
+                "linkedin": {
+                    "freelancerDescription": "Link LinkedIn to strengthen your professional identity.",
+                    "employerDescription": "Link LinkedIn to support your company credibility."
+                }
+            }
         }
     },
     "admin": {
