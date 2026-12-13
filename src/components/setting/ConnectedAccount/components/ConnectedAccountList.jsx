@@ -6,6 +6,7 @@ export default function ConnectedAccountList({
     accounts,
     onConnect,
     onDisconnect,
+    isConnecting,
     isDisconnecting,
 }) {
     return (
@@ -25,6 +26,7 @@ export default function ConnectedAccountList({
                         dangerHint={provider.dangerHint}
                         onConnect={() => onConnect(provider.key)}
                         onDisconnect={() => onDisconnect(provider.key)}
+                        isConnecting={isConnecting === provider.key}
                         isDisconnecting={
                             isDisconnecting === provider.key
                         }

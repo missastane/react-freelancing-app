@@ -15,3 +15,4 @@ export const disconnectAccount = async (provider) => {
 
     return response.data;
 };
+

@@ -703,7 +703,7 @@
             "signedInAs": "Signed in as:",
             "connect": "Connect",
             "disconnect": "Disconnect",
-              "title": "Connected accounts",
+            "title": "Connected accounts",
             "subtitle": "Connect external accounts for faster sign-in and additional identity verification.",
             "connectedCount": "{{count}} connected",
             "connectComingSoon": "Connecting external accounts will be available soon.",
@@ -719,7 +719,9 @@
                     "freelancerDescription": "Link LinkedIn to strengthen your professional identity.",
                     "employerDescription": "Link LinkedIn to support your company credibility."
                 }
-            }
+            },
+            "connectSuccess": "Account connected successfully.",
+            "connectError": "Failed to connect the account. Please try again."
         }
     },
     "admin": {

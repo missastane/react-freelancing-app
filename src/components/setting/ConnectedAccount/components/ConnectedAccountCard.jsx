@@ -21,6 +21,7 @@ export default function ConnectedAccountCard({
     dangerHint,
     onConnect,
     onDisconnect,
+    isConnecting = false,
     isDisconnecting = false,
 }) {
     const theme = useTheme();
@@ -115,8 +116,11 @@ export default function ConnectedAccountCard({
                                     <Button
                                         variant="contained"
                                         onClick={onConnect}
+                                        disabled={isConnecting}
                                     >
-                                        {t("settings.connectedAccounts.connect")}
+                                        {isConnecting
+                                            ? t("common.loading")
+                                            : t("settings.connectedAccounts.connect")}
                                     </Button>
                                 )}
                             </Box>

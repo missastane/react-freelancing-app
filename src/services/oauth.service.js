@@ -66,3 +66,29 @@ export const registerOAuthUser = async (payload) => {
 
     return response.data;
 };
+
+export const getConnectedAccountRedirectUrl = async (provider) => {
+    if (!supportedProviders.includes(provider)) {
+        throw new Error("Unsupported OAuth provider.");
+    }
+
+    const { codeChallenge } = await createOAuthPKCE();
+
+    const response = await api.get(
+        `${authPrefix}/connected-accounts/${provider}/redirect`,
+        {
+            params: {
+                client_type: "web",
+                code_challenge: codeChallenge,
+            },
+        }
+    );
+
+    const url = response.data?.data?.url;
+
+    if (!url) {
+        throw new Error("OAuth redirect URL is missing.");
+    }
+
+    return url;
+};
