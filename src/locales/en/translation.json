@@ -736,6 +736,107 @@
             },
             "connectSuccess": "Account connected successfully.",
             "connectError": "Failed to connect the account. Please try again."
+        },
+        "activityLog": {
+            "title": "Activity Log",
+            "subtitle": "Review your account activity and keep track of important security and profile events.",
+            "categories": {
+                "security": "Security",
+                "profile": "Profile",
+                "projects": "Projects",
+                "proposals": "Proposals",
+                "contracts": "Contracts",
+                "payments": "Payments",
+                "messages": "Messages",
+                "system": "System"
+            },
+            "severities": {
+                "info": "Info",
+                "warning": "Warning",
+                "critical": "Critical"
+            },
+            "filters": {
+                "allCategories": "All categories",
+                "allSeverities": "All severities",
+                "reset": "Reset"
+            },
+            "table": {
+                "time": "Time",
+                "category": "Category",
+                "severity": "Severity",
+                "action": "Action",
+                "ipAddress": "IP Address",
+                "details": "Details",
+                "viewDetails": "View details",
+                "empty": "No activity logs found."
+            },
+            "details": {
+                "title": "Activity Details",
+                "subtitle": "Detailed information about this activity.",
+                "event": "Event",
+                "role": "Role at the time",
+                "ipAddress": "IP Address",
+                "userAgent": "Browser / Device",
+                "createdAt": "Date and Time",
+                "metadata": "Additional Information",
+                "noMetadata": "No additional information available."
+            },
+            "events": {
+                "auth": {
+                    "password_changed": "Password changed",
+                    "email_changed": "Email changed",
+                    "mobile_confirmed": "Mobile number verified",
+                    "registered": "Account registered",
+                    "login": "Logged in",
+                    "logout": "Logged out",
+                    "two_factor_enabled": "Two-factor authentication enabled",
+                    "two_factor_disabled": "Two-factor authentication disabled",
+                    "recovery_codes_regenerated": "Recovery codes regenerated",
+                    "social_account_connected": "Social account connected",
+                    "social_account_disconnected": "Social account disconnected",
+                    "password_reset": "Password reset"
+                },
+                "profile": {
+                    "username_changed": "Username changed"
+                }
+            },
+            "roles": {
+                "freelancer": "Freelancer",
+                "employer": "Employer",
+                "admin": "Administrator"
+            },
+            "metadata": {
+                "fields": {
+                    "old_email": "Previous email",
+                    "new_email": "New email",
+                    "old_mobile": "Previous mobile number",
+                    "new_mobile": "New mobile number",
+                    "old_username": "Previous username",
+                    "new_username": "New username",
+                    "role": "Account role",
+                    "client_type": "Client type",
+                    "trusted_device": "Trusted device",
+                    "auth_provider": "Authentication provider",
+                    "provider": "Provider",
+                    "provider_email": "Provider email",
+                    "verification_method": "Verification method",
+                    "codes_count": "Number of recovery codes"
+                },
+                "values": {
+                    "freelancer": "Freelancer",
+                    "employer": "Employer",
+                    "admin": "Administrator",
+                    "google": "Google",
+                    "github": "GitHub",
+                    "linkedin": "LinkedIn",
+                    "web": "Web browser",
+                    "mobile": "Mobile application",
+                    "email": "Email",
+                    "password": "Password",
+                    "true": "Yes",
+                    "false": "No"
+                }
+            }
         }
     },
     "admin": {

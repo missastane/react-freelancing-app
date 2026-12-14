@@ -736,6 +736,107 @@
       },
       "connectSuccess": "حساب با موفقیت به پروفایل شما متصل شد.",
       "connectError": "اتصال حساب انجام نشد. لطفاً دوباره تلاش کنید."
+    },
+    "activityLog": {
+      "title": "گزارش فعالیت‌ها",
+      "subtitle": "فعالیت‌های حساب کاربری خود را بررسی کنید و رویدادهای مهم امنیتی و پروفایل را دنبال کنید.",
+      "categories": {
+        "security": "امنیت",
+        "profile": "پروفایل",
+        "projects": "پروژه‌ها",
+        "proposals": "پیشنهادها",
+        "contracts": "قراردادها",
+        "payments": "پرداخت‌ها",
+        "messages": "پیام‌ها",
+        "system": "سیستم"
+      },
+      "severities": {
+        "info": "اطلاعات",
+        "warning": "هشدار",
+        "critical": "بحرانی"
+      },
+      "filters": {
+        "allCategories": "همه دسته‌بندی‌ها",
+        "allSeverities": "همه سطوح اهمیت",
+        "reset": "بازنشانی"
+      },
+      "table": {
+        "time": "زمان",
+        "category": "دسته‌بندی",
+        "severity": "سطح اهمیت",
+        "action": "رویداد",
+        "ipAddress": "آدرس IP",
+        "details": "جزئیات",
+        "viewDetails": "مشاهده جزئیات",
+        "empty": "هیچ سابقه فعالیتی یافت نشد."
+      },
+      "details": {
+        "title": "جزئیات فعالیت",
+        "subtitle": "اطلاعات کامل مربوط به این فعالیت.",
+        "event": "رویداد",
+        "role": "نقش در زمان وقوع",
+        "ipAddress": "آدرس IP",
+        "userAgent": "مرورگر / دستگاه",
+        "createdAt": "تاریخ و زمان",
+        "metadata": "اطلاعات تکمیلی",
+        "noMetadata": "اطلاعات تکمیلی برای این رویداد موجود نیست."
+      },
+      "events": {
+        "auth": {
+          "password_changed": "تغییر رمز عبور",
+          "email_changed": "تغییر ایمیل",
+          "mobile_confirmed": "تأیید شماره موبایل",
+          "registered": "ثبت‌نام در حساب کاربری",
+          "login": "ورود به حساب کاربری",
+          "logout": "خروج از حساب کاربری",
+          "two_factor_enabled": "فعال‌سازی احراز هویت دو مرحله‌ای",
+          "two_factor_disabled": "غیرفعال‌سازی احراز هویت دو مرحله‌ای",
+          "recovery_codes_regenerated": "بازیابی مجدد کدهای بازیابی",
+          "social_account_connected": "اتصال حساب شبکه اجتماعی",
+          "social_account_disconnected": "قطع اتصال حساب شبکه اجتماعی",
+          "password_reset": "بازیابی رمز عبور"
+        },
+        "profile": {
+          "username_changed": "تغییر نام کاربری"
+        }
+      },
+      "roles": {
+        "freelancer": "فریلنسر",
+        "employer": "کارفرما",
+        "admin": "مدیر سیستم"
+      },
+      "metadata": {
+        "fields": {
+          "old_email": "ایمیل قبلی",
+          "new_email": "ایمیل جدید",
+          "old_mobile": "شماره موبایل قبلی",
+          "new_mobile": "شماره موبایل جدید",
+          "old_username": "نام کاربری قبلی",
+          "new_username": "نام کاربری جدید",
+          "role": "نقش حساب کاربری",
+          "client_type": "نوع کلاینت",
+          "trusted_device": "دستگاه مورد اعتماد",
+          "auth_provider": "روش احراز هویت",
+          "provider": "ارائه‌دهنده",
+          "provider_email": "ایمیل حساب متصل",
+          "verification_method": "روش تأیید هویت",
+          "codes_count": "تعداد کدهای بازیابی"
+        },
+        "values": {
+          "freelancer": "فریلنسر",
+          "employer": "کارفرما",
+          "admin": "مدیر سیستم",
+          "google": "گوگل",
+          "github": "گیت‌هاب",
+          "linkedin": "لینکدین",
+          "web": "مرورگر وب",
+          "mobile": "اپلیکیشن موبایل",
+          "email": "ایمیل",
+          "password": "رمز عبور",
+          "true": "بله",
+          "false": "خیر"
+        }
+      }
     }
   },
   "admin": {
