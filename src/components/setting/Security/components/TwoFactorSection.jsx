@@ -16,7 +16,8 @@ import ShieldIcon from "@mui/icons-material/Shield";
 import {
   useStartTwoFactorSetup,
   useConfirmTwoFactorSetup,
-  useDisableTwoFactor
+  useDisableTwoFactor,
+  useRegenerateRecoveryCodes
 } from "../../../../hooks/auth/useTwoFactor";
 import { useNotification } from "../../../../hooks/useNotification";
 import SecurityHintBox from "../shared/SecurityHintBox";
@@ -24,6 +25,7 @@ import SecurityRow from "../shared/SecurityRow";
 import SecuritySectionCard from "../shared/SecuritySectionCard";
 import TwoFactorSetupDialog from "./TwoFactorSetupDialog";
 import DisableTwoFactorDialog from "./DisableTwoFactorDialog";
+import RegenerateRecoveryCodesDialog from "./RegenerateRecoveryCodesDialog";
 import QRCode from "qrcode";
 
 const TwoFactorSection = () => {
@@ -43,16 +45,23 @@ const TwoFactorSection = () => {
   const [disableCode, setDisableCode] = React.useState("");
   const [disableError, setDisableError] = React.useState("");
   const [qrCode, setQrCode] = React.useState("");
+  const [regenerateOpen, setRegenerateOpen] = React.useState(false);
+  const [regeneratePassword, setRegeneratePassword] = React.useState("");
+  const [regenerateCode, setRegenerateCode] = React.useState("");
+  const [regeneratedCodes, setRegeneratedCodes] = React.useState([]);
+  const [regenerateError, setRegenerateError] = React.useState("");
 
   const { showNotification } = useNotification();
   const startSetupMutation = useStartTwoFactorSetup();
   const confirmSetupMutation = useConfirmTwoFactorSetup();
   const disableMutation = useDisableTwoFactor();
+  const regenerateMutation = useRegenerateRecoveryCodes();
 
   const isLoading =
     startSetupMutation.isPending ||
     confirmSetupMutation.isPending ||
-    disableMutation.isPending;
+    disableMutation.isPending ||
+    regenerateMutation.isPending;
 
   const open2FASetup = () => {
     setStep(1);
@@ -207,6 +216,61 @@ const TwoFactorSection = () => {
     close2FASetup();
   };
 
+  const openRegenerateDialog = () => {
+    setRegeneratePassword("");
+    setRegenerateCode("");
+    setRegeneratedCodes([]);
+    setRegenerateError("");
+    setRegenerateOpen(true);
+  };
+
+  const closeRegenerateDialog = () => {
+    if (regenerateMutation.isPending) return;
+
+    setRegenerateOpen(false);
+    setRegeneratePassword("");
+    setRegenerateCode("");
+    setRegeneratedCodes([]);
+    setRegenerateError("");
+
+    regenerateMutation.reset();
+  };
+
+  const handleRegenerate = () => {
+    setRegenerateError("");
+
+    regenerateMutation.mutate(
+      {
+        password: regeneratePassword,
+        code: regenerateCode,
+      },
+      {
+        onSuccess: (response) => {
+          setRegeneratedCodes(
+            response.data?.recovery_codes || []
+          );
+
+          setRegeneratePassword("");
+          setRegenerateCode("");
+
+          showNotification(response.message, "success");
+        },
+        onError: (error) => {
+          const message =
+            error.response?.data?.message ||
+            t("settings.security.two_factor.regenerateError");
+
+          setRegenerateError(message);
+
+          showNotification(
+            message || t("common.generalError"),
+            "error"
+          );
+        },
+      }
+    );
+  };
+
   return (
     <>
       <SecuritySectionCard
@@ -283,6 +347,28 @@ const TwoFactorSection = () => {
                   "settings.security.two_factor.recoveryCodesHint"
                 )}
               </SecurityHintBox>
+
+              <Divider />
+
+              <SecurityRow
+                title={t(
+                  "settings.security.two_factor.regenerateDialog.title"
+                )}
+                desc={t(
+                  "settings.security.two_factor.regenerateDescription"
+                )}
+                action={
+                  <Button
+                    variant="outlined"
+                    onClick={openRegenerateDialog}
+                    disabled={isLoading}
+                  >
+                    {t(
+                      "settings.security.two_factor.regenerateDialog.submit"
+                    )}
+                  </Button>
+                }
+              />
             </>
           )}
         </Stack>
@@ -316,6 +402,20 @@ const TwoFactorSection = () => {
         onSubmit={handleDisable}
         isLoading={disableMutation.isPending}
         error={disableError}
+      />
+
+      <RegenerateRecoveryCodesDialog
+        open={regenerateOpen}
+        onClose={closeRegenerateDialog}
+        password={regeneratePassword}
+        code={regenerateCode}
+        onPasswordChange={setRegeneratePassword}
+        onCodeChange={setRegenerateCode}
+        recoveryCodes={regeneratedCodes}
+        onSubmit={handleRegenerate}
+        onCopy={handleCopy}
+        isLoading={regenerateMutation.isPending}
+        error={regenerateError}
       />
     </>
   );

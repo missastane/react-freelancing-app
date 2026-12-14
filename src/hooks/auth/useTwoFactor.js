@@ -5,6 +5,7 @@ import {
     startTwoFactorSetup,
     confirmTwoFactorSetup,
     disableTwoFactor,
+    regenerateRecoveryCodes
 } from "../../services/twoFactor.service";
 
 export const useStartTwoFactorSetup = () => {
@@ -36,5 +37,11 @@ export const useDisableTwoFactor = () => {
                 queryKey: ["auth", "me"],
             });
         },
+    });
+};
+
+export const useRegenerateRecoveryCodes = () => {
+    return useMutation({
+        mutationFn: regenerateRecoveryCodes,
     });
 };

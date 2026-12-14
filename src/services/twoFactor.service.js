@@ -17,3 +17,12 @@ export const disableTwoFactor = async (data) => {
     const response = await api.post(`${authPrefix}/disable`, data);
     return response.data;
 };
+
+export const regenerateRecoveryCodes = async (data) => {
+    const response = await api.post(
+        `${authPrefix}/regenerate-recovery-codes`,
+        data
+    );
+
+    return response.data;
+};
