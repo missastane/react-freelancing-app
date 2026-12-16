@@ -44,6 +44,7 @@ import AdminSubscriptions from "../components/admin/pages/subscriptions/AdminSub
 import ProfessionalProfilePage from "../components/profile/shared/ProfessionalProfilePage";
 import AccountOverview from "../components/setting/Account/AccountOverview/AccountOverview";
 import EmailChangeVerifiedPage from "../components/auth/EmailChangeVerifiedPage";
+import AdminCountries from "../components/admin/pages/countries/AdminCountries";
 
 const Placeholder = ({ title }) => (
   <div style={{ padding: 20 }}>{title}</div>
@@ -97,6 +98,7 @@ export const Router = createBrowserRouter([
               { path: "permissions", element: <AdminPermissions /> },
               { path: "departments", element: <AdminDepartments /> },
               { path: "skills", element: <AdminSkills /> },
+              { path: "countries", element: <AdminCountries /> },
               { path: "provinces", element: <AdminProvinces /> },
               { path: "subscriptions", element: <AdminSubscriptions /> },
               { path: "projects", element: <AdminProjectCategories /> },

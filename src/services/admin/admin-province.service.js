@@ -5,13 +5,15 @@ const adminProvincePrefix = "/admin/locale/province";
 export const getAdminProvinces = async (
     page = 1,
     perPage = 15,
-    search = ""
+    search = "",
+    countryId = ""
 ) => {
     const response = await api.get(adminProvincePrefix, {
         params: {
             page,
             per_page: perPage,
             search,
+            ...(countryId && { country_id: countryId }),
         },
     });
 

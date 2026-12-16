@@ -852,6 +852,7 @@
             "skills": "Skills",
             "localeManagement": "Location Management",
             "provinces": "Provinces",
+            "countries": "Countries",
             "financialManagement": "Financial Management",
             "subscriptions": "Subscriptions",
             "projects": "Projects",
@@ -1132,6 +1133,55 @@
                 "deleteDescription": "This action cannot be undone."
             }
         },
+        "countries": {
+            "title": "Country Management",
+            "subtitle": "Manage countries and their activation status",
+            "searchPlaceholder": "Search countries by name or code...",
+            "loadError": "Failed to load countries.",
+            "empty": "No countries found.",
+            "table": {
+                "id": "ID",
+                "actions": "Actions"
+            },
+            "fields": {
+                "name": "Country Name",
+                "code": "Country Code",
+                "status": "Status"
+            },
+            "status": {
+                "active": "Active",
+                "inactive": "Inactive"
+            },
+            "actions": {
+                "edit": "Edit",
+                "activate": "Activate",
+                "deactivate": "Deactivate"
+            },
+            "confirm": {
+                "toggleTitle": "Change Country Status",
+                "toggleMessage": "Are you sure you want to change the status of \"{{name}}\" to {{status}}?"
+            },
+            "create": {
+                "submit": "Add Country",
+                "title": "Add New Country",
+                "subtitle": "Enter the information for the new country.",
+                "creating": "Creating...",
+                "codeHelper": "Standard two-letter country code (optional)",
+                "error": "Failed to create country."
+            },
+            "update": {
+                "title": "Edit Country",
+                "subtitle": "Update the information of the selected country.",
+                "updating": "Saving changes...",
+                "loadError": "Failed to load country details.",
+                "error": "Failed to update country."
+            },
+            "validation": {
+                "nameMin": "Country name must be at least 2 characters.",
+                "nameMax": "Country name cannot exceed 100 characters.",
+                "codeInvalid": "Country code must contain exactly two English letters."
+            }
+        },
         "provinces": {
             "title": "Provinces Management",
             "subtitle": "View and manage country provinces",
@@ -1139,11 +1189,15 @@
             "loadError": "Failed to load provinces",
             "empty": "No provinces found",
             "fields": {
-                "name": "Province Name"
+                "name": "Province Name",
+                "country": "Country Name"
             },
             "table": {
                 "id": "ID",
                 "actions": "Actions"
+            },
+            "filters": {
+                "allCountries": "All countries"
             },
             "actions": {
                 "manageCities": "Manage Cities",
@@ -1155,7 +1209,9 @@
                 "subtitle": "Enter the information for the new province.",
                 "submit": "Create Province",
                 "creating": "Creating...",
-                "error": "Failed to create province"
+                "error": "Failed to create province",
+                "countriesLoadError": "Failed to load the list of countries. Please try again.",
+                "selectCountry": "Select a country"
             },
             "update": {
                 "title": "Edit Province",
@@ -1172,7 +1228,9 @@
             "validation": {
                 "nameMin": "Province name must be at least 2 characters.",
                 "nameMax": "Province name must not exceed 120 characters.",
-                "nameInvalid": "Province name may only contain letters, spaces, hyphens, and apostrophes."
+                "nameInvalid": "Province name may only contain letters, spaces, hyphens, and apostrophes.",
+                "countryRequired": "Selecting a country is required.",
+                "countryInvalid": "The selected country is invalid."
             }
         },
         "cities": {

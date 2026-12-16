@@ -71,6 +71,11 @@ export default function AdminSidebar() {
             labelKey: "admin.sidebar.localeManagement",
             icon: <PublicIcon />,
             items: [
+                 {
+                    label: t("admin.sidebar.countries"),
+                    to: "/admin/countries",
+                    icon: <PublicIcon />,
+                },
                 {
                     label: t("admin.sidebar.provinces"),
                     to: "/admin/provinces",

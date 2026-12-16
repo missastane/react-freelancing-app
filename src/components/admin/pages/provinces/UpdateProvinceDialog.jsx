@@ -113,7 +113,7 @@ export default function UpdateProvinceDialog({
 
                 showNotification(
                     err?.response?.data?.message ||
-                        t("common.generalError"),
+                    t("common.generalError"),
                     "error"
                 );
             }
@@ -204,6 +204,12 @@ export default function UpdateProvinceDialog({
                     onSubmit={handleSubmit(onSubmit)}
                     spacing={2.5}
                 >
+                    <TextField
+                        label={t("admin.provinces.fields.country")}
+                        value={province.country?.name ?? ""}
+                        fullWidth
+                        disabled
+                    />
                     <TextField
                         label={t("admin.provinces.fields.name")}
                         fullWidth

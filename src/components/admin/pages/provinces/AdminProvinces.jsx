@@ -13,6 +13,7 @@ import {
     Typography,
     InputAdornment,
     TextField,
+    MenuItem
 } from "@mui/material";
 
 import {
@@ -29,6 +30,7 @@ import DataTable from "../../../common/DataTable/DataTable";
 import { useAdminProvinces } from "../../../../hooks/admin/province/useAdminProvinces";
 import CreateProvinceDialog from "./CreateProvinceDialog";
 import UpdateProvinceDialog from "./UpdateProvinceDialog";
+import { useAdminCountryOptions } from "../../../../hooks/admin/country/useAdminCountryOptions";
 import { useDeleteAdminProvince } from "../../../../hooks/admin/province/useDeleteAdminProvince";
 import { useConfirmDialog } from "../../../../hooks/useConfirmDialog";
 import { useNotification } from "../../../../hooks/useNotification";
@@ -45,7 +47,14 @@ export default function AdminProvinces() {
     const [updateDialogOpen, setUpdateDialogOpen] = useState(false);
     const [selectedProvinceForUpdate, setSelectedProvinceForUpdate] = useState(null);
     const [selectedProvinceId, setSelectedProvinceId] = useState(null);
+    const [countryId, setCountryId] = useState("");
 
+    const {
+        data: countriesData,
+        isLoading: isCountriesLoading,
+    } = useAdminCountryOptions();
+
+    const countries = countriesData?.data ?? [];
     const deleteMutation = useDeleteAdminProvince();
     const { confirm } = useConfirmDialog();
     const { showNotification } = useNotification();
@@ -69,6 +78,7 @@ export default function AdminProvinces() {
         page,
         perPage,
         search,
+        countryId,
     });
 
     const provinces = data?.data ?? [];
@@ -114,6 +124,12 @@ export default function AdminProvinces() {
             field: "name",
             headerName: t("admin.provinces.fields.name"),
             minWidth: 200,
+        },
+        {
+            field: "country",
+            headerName: t("admin.provinces.fields.country"),
+            minWidth: 180,
+            renderCell: (row) => row.country?.name ?? "-",
         },
         {
             field: "actions",
@@ -220,40 +236,71 @@ export default function AdminProvinces() {
 
                 </Box>
 
-                <TextField
-                    fullWidth
-                    size="small"
-                    placeholder={t("admin.provinces.searchPlaceholder")}
-                    value={searchInput}
-                    onChange={(event) => {
-                        setSearchInput(event.target.value);
-                        setPage(1);
-                    }}
+                <Stack
+                    direction={{ xs: "column", sm: "row" }}
+                    spacing={2}
                     sx={{ mb: 3 }}
-                    slotProps={{
-                        input: {
-                            startAdornment: (
-                                <InputAdornment position="start">
-                                    <Search />
-                                </InputAdornment>
-                            ),
-                            endAdornment: searchInput && (
-                                <InputAdornment position="end">
-                                    <IconButton
-                                        size="small"
-                                        onClick={() => {
-                                            setSearchInput("");
-                                            setPage(1);
-                                        }}
-                                        edge="end"
-                                    >
-                                        <Clear fontSize="small" />
-                                    </IconButton>
-                                </InputAdornment>
-                            ),
-                        },
-                    }}
-                />
+                >
+                    <TextField
+                        fullWidth
+                        size="small"
+                        placeholder={t("admin.provinces.searchPlaceholder")}
+                        value={searchInput}
+                        onChange={(event) => {
+                            setSearchInput(event.target.value);
+                            setPage(1);
+                        }}
+                        slotProps={{
+                            input: {
+                                startAdornment: (
+                                    <InputAdornment position="start">
+                                        <Search />
+                                    </InputAdornment>
+                                ),
+                                endAdornment: searchInput && (
+                                    <InputAdornment position="end">
+                                        <IconButton
+                                            size="small"
+                                            onClick={() => {
+                                                setSearchInput("");
+                                                setPage(1);
+                                            }}
+                                            edge="end"
+                                        >
+                                            <Clear fontSize="small" />
+                                        </IconButton>
+                                    </InputAdornment>
+                                ),
+                            },
+                        }}
+                    />
+
+                    <TextField
+                        select
+                        size="small"
+                        label={t("admin.provinces.fields.country")}
+                        value={countryId}
+                        onChange={(event) => {
+                            setCountryId(event.target.value);
+                            setPage(1);
+                        }}
+                        disabled={isCountriesLoading}
+                        sx={{ minWidth: { sm: 220 } }}
+                    >
+                        <MenuItem value="">
+                            {t("admin.provinces.filters.allCountries")}
+                        </MenuItem>
+
+                        {countries.map((country) => (
+                            <MenuItem
+                                key={country.id}
+                                value={String(country.id)}
+                            >
+                                {country.name}
+                            </MenuItem>
+                        ))}
+                    </TextField>
+                </Stack>
 
                 {isError && (
                     <Alert

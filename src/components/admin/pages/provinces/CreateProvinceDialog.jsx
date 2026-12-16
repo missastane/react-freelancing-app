@@ -6,9 +6,10 @@ import {
     CircularProgress,
     Stack,
     TextField,
+    MenuItem,
 } from "@mui/material";
 
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 
@@ -16,9 +17,11 @@ import { createAdminProvinceSchema } from "../../../../schemas/admin/admin-provi
 import BaseDialog from "../../../common/BaseDialog";
 import { useCreateAdminProvince } from "../../../../hooks/admin/province/useCreateAdminProvince";
 import { useNotification } from "../../../../hooks/useNotification";
+import { useAdminCountryOptions } from "../../../../hooks/admin/country/useAdminCountryOptions";
 
 const defaultValues = {
     name: "",
+    country_id: "",
 };
 
 export default function CreateProvinceDialog({
@@ -30,6 +33,18 @@ export default function CreateProvinceDialog({
     const { showNotification } = useNotification();
 
     const {
+        data: countriesData,
+        isLoading: isCountriesLoading,
+        isError: isCountriesError,
+        error: countriesError,
+        refetch: refetchCountries,
+    } = useAdminCountryOptions({
+        enabled: open,
+    });
+
+    const countries = countriesData?.data ?? [];
+
+    const {
         mutateAsync,
         isPending,
         isError,
@@ -38,6 +53,7 @@ export default function CreateProvinceDialog({
     } = useCreateAdminProvince();
 
     const {
+        control,
         register,
         handleSubmit,
         reset,
@@ -94,7 +110,7 @@ export default function CreateProvinceDialog({
 
                 showNotification(
                     err?.response?.data?.message ||
-                        t("common.generalError"),
+                    t("common.generalError"),
                     "error"
                 );
             }
@@ -155,6 +171,58 @@ export default function CreateProvinceDialog({
                 onSubmit={handleSubmit(onSubmit)}
                 spacing={2.5}
             >
+                <Controller
+                    name="country_id"
+                    control={control}
+                    render={({ field }) => (
+                        <TextField
+                            {...field}
+                            select
+                            fullWidth
+                            label={t("admin.provinces.fields.country")}
+                            InputLabelProps={{
+                                shrink: true,
+                            }}
+                            error={!!errors.country_id}
+                            helperText={errors.country_id?.message}
+                            disabled={isCountriesLoading || isCountriesError}
+                            slotProps={{
+                                select: {
+                                    displayEmpty: true,
+                                },
+                            }}
+                        >
+                            <MenuItem value="" disabled>
+                                {isCountriesLoading
+                                    ? t("common.loading")
+                                    : t("admin.provinces.create.selectCountry")}
+                            </MenuItem>
+
+                            {countries.map((country) => (
+                                <MenuItem key={country.id} value={String(country.id)}>
+                                    {country.name}
+                                </MenuItem>
+                            ))}
+                        </TextField>
+                    )}
+                />
+                {isCountriesError && (
+                    <Alert
+                        severity="error"
+                        action={
+                            <Button
+                                color="inherit"
+                                size="small"
+                                onClick={() => refetchCountries()}
+                            >
+                                {t("common.retry")}
+                            </Button>
+                        }
+                    >
+                        {countriesError?.response?.data?.message ||
+                            t("admin.provinces.create.countriesLoadError")}
+                    </Alert>
+                )}
                 <TextField
                     label={t("admin.provinces.fields.name")}
                     fullWidth
